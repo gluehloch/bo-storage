@@ -64,7 +64,7 @@ public class UserDaoHibernate extends AbstractCommonDao<UserEntity> implements U
 
     private long countAll() {
         return getEntityManager()
-                .createQuery("select count(*) from CommunityEntity c", Long.class)
+                .createQuery("select count(*) from UserEntity c", Long.class)
                 .getSingleResult();
     }
 

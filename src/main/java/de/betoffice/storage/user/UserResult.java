@@ -145,10 +145,10 @@ public class UserResult {
     public boolean equals(final Object object) {
         if (object == null) {
             return false;
-        } else if (!(object instanceof UserEntity)) {
+        } else if (!(object instanceof UserResult)) {
             return false;
         } else {
-            UserEntity user = (UserEntity) object;
+            UserResult user = (UserResult) object;
             return (user.getNickname().equals(getUser().getNickname()));
         }
     }
