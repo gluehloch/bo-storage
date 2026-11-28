@@ -37,8 +37,7 @@ import de.betoffice.storage.user.UserResult;
 public class UserDtoMapper {
 
     public static UserRankingDto map(UserResult userResult, UserRankingDto userJson) {
-        userJson.setId(userResult.getUser().getId());
-        userJson.setNickname(userResult.getUser().getNickname().value());
+        userJson.setNickname(userResult.getNickname().value());
         userJson.setWin(userResult.getUserWin());
         userJson.setToto(userResult.getUserTotoWin());
         userJson.setTicket(userResult.getTicket());

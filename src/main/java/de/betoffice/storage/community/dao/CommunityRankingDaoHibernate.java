@@ -81,7 +81,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
 
         Map<UserEntity, UserResult> resultMap = new HashMap<>();
         for (UserEntity user : users) {
-            resultMap.put(user, new UserResult(user));
+            resultMap.put(user, new UserResult(user.getNickname()));
         }
 
         /* count(*) as 'full_points', u.* */
@@ -102,7 +102,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
             if (resultMap.containsKey(user)) {
                 resultMap.get(user).setUserWin(fullPoints);
             } else {
-                UserResult ur = new UserResult(user);
+                UserResult ur = new UserResult(user.getNickname());
                 ur.setUserWin(fullPoints);
                 resultMap.put(user, ur);
             }
@@ -125,7 +125,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
             if (resultMap.containsKey(user)) {
                 resultMap.get(user).setUserTotoWin(halfPoints);
             } else {
-                UserResult ur = new UserResult(user);
+                UserResult ur = new UserResult(user.getNickname());
                 ur.setUserTotoWin(halfPoints);
                 resultMap.put(user, ur);
             }
@@ -155,7 +155,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
 
         Map<UserEntity, UserResult> resultMap = new HashMap<>();
         for (UserEntity user : users) {
-            resultMap.put(user, new UserResult(user));
+            resultMap.put(user, new UserResult(user.getNickname()));
         }
 
         /* count(*) as 'full_points', u.* */
@@ -173,7 +173,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
             if (resultMap.containsKey(user)) {
                 resultMap.get(user).setUserWin(fullPoints);
             } else {
-                UserResult ur = new UserResult(user);
+                UserResult ur = new UserResult(user.getNickname());
                 ur.setUserWin(fullPoints);
                 resultMap.put(user, ur);
             }
@@ -194,7 +194,7 @@ public class CommunityRankingDaoHibernate implements CommunityRankingDao {
             if (resultMap.containsKey(user)) {
                 resultMap.get(user).setUserTotoWin(halfPoints);
             } else {
-                UserResult ur = new UserResult(user);
+                UserResult ur = new UserResult(user.getNickname());
                 ur.setUserTotoWin(halfPoints);
                 resultMap.put(user, ur);
             }

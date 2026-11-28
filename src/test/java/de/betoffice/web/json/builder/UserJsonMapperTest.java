@@ -48,7 +48,7 @@ class UserJsonMapperTest {
         SeasonEntity season = new SeasonEntity();
         season.setReference(SeasonReference.of("2017/2018", "Bundesliga"));
 
-        UserResult userResult = new UserResult(user);
+        UserResult userResult = new UserResult(user.getNickname());
         userResult.setTabPos(1);
         userResult.setTicket(2);
         userResult.setUserTotoWin(3);

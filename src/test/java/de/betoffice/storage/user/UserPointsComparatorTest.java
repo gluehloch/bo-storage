@@ -55,10 +55,10 @@ class UserPointsComparatorTest {
         UserEntity chris = new UserEntity();
         chris.setNickname(Nickname.of("chris"));
 
-        UserResult urFrosch = new UserResult(frosch);
-        UserResult urHattwig = new UserResult(hattwig);
-        UserResult urMrTipp = new UserResult(mrTipp);
-        UserResult urChris = new UserResult(chris);
+        UserResult urFrosch = new UserResult(frosch.getNickname());
+        UserResult urHattwig = new UserResult(hattwig.getNickname());
+        UserResult urMrTipp = new UserResult(mrTipp.getNickname());
+        UserResult urChris = new UserResult(chris.getNickname());
 
         urFrosch.setUserWin(10);
         urFrosch.setUserTotoWin(20);
@@ -79,10 +79,10 @@ class UserPointsComparatorTest {
         List<UserResult> ur = Arrays.asList(urMrTipp, urChris, urFrosch, urHattwig);
         Collections.sort(ur, new UserPointsComparator());
 
-        assertEquals("Frosch", ur.get(0).getUser().getNickname().value());
-        assertEquals("Hattwig", ur.get(1).getUser().getNickname().value());
-        assertEquals("mrTipp", ur.get(2).getUser().getNickname().value());
-        assertEquals("chris", ur.get(3).getUser().getNickname().value());
+        assertEquals("Frosch", ur.get(0).getNickname().value());
+        assertEquals("Hattwig", ur.get(1).getNickname().value());
+        assertEquals("mrTipp", ur.get(2).getNickname().value());
+        assertEquals("chris", ur.get(3).getNickname().value());
     }
 
 }

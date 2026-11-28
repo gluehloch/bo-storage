@@ -53,6 +53,7 @@ import de.betoffice.storage.tip.GameTippEntity;
 import de.betoffice.storage.user.UserResult;
 import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.util.LoggerFactory;
 
 /**
@@ -141,17 +142,17 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
         
         // --
 
-        UserEntity frosch = userService.findUser(Nickname.of("Frosch")).orElseThrow();
-        UserEntity mrTipp = userService.findUser(Nickname.of("mrTipp")).orElseThrow();
-        UserEntity peter = userService.findUser(Nickname.of("Peter")).orElseThrow();
+        UserProfileDto frosch = userService.findUser(Nickname.of("Frosch")).orElseThrow();
+        UserProfileDto mrTipp = userService.findUser(Nickname.of("mrTipp")).orElseThrow();
+        UserProfileDto peter = userService.findUser(Nickname.of("Peter")).orElseThrow();
 
         CommunityReference communityReference = CommunityReference.of("TDKB 2006");
 
         Set<UserEntity> users = communityService.findMembers(communityReference);
         assertEquals(11, users.size());
-        assertEquals("Frosch", frosch.getNickname().value());
-        assertEquals("mrTipp", mrTipp.getNickname().value());
-        assertEquals("Peter", peter.getNickname().value());
+        assertEquals("Frosch", frosch.getNickname());
+        assertEquals("mrTipp", mrTipp.getNickname());
+        assertEquals("Peter", peter.getNickname());
 
         assertThat(rounds.get(24)).isEqualTo(finale);
         List<GameTippEntity> finalRoundTipps = tippService.findTipps(finale, frosch);
@@ -238,12 +239,12 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
             final int points, final int win, final int totoWin, int tabPos) {
 
         log.debug("Name: "
-                + userResults.get(index).getUser().getNickname()
+                + userResults.get(index).getNickname().getNickname()
                 + ", PTS: "
                 + userResults.get(index).getPoints());
 
         SoftAssertions softly = new SoftAssertions();
-        softly.assertThat(userResults.get(index).getUser().getNickname().value()).as("Nickname").isEqualTo(nickname);
+        softly.assertThat(userResults.get(index).getNickname().value()).as("Nickname").isEqualTo(nickname);
         softly.assertThat(userResults.get(index).getUserWin()).as("13 points").isEqualTo(win);
         softly.assertThat(userResults.get(index).getUserTotoWin()).as("10 points").isEqualTo(totoWin);
         softly.assertThat(userResults.get(index).getPoints()).as("summary points").isEqualTo(points);

@@ -346,19 +346,19 @@ class SeasonManagerServiceCreateSeasonTest extends AbstractServiceTest {
         // Calculate user ranking
         //
         List<UserResult> userResult = communityCalculatorService.calculateRanking(communityReference);
-        assertThat(userResult.get(0).getUser().getNickname()).isEqualTo(frosch);
+        assertThat(userResult.get(0).getNickname().getNickname()).isEqualTo(frosch);
         assertThat(userResult.get(0).getTabPos()).isEqualTo(1);
         assertThat(userResult.get(0).getUserWin()).isEqualTo(6);
         assertThat(userResult.get(0).getUserTotoWin()).isEqualTo(0);
         assertThat(userResult.get(0).getTicket()).isEqualTo(0);
 
-        assertThat(userResult.get(1).getUser().getNickname()).isEqualTo(mrTipp);
+        assertThat(userResult.get(1).getNickname().getNickname()).isEqualTo(mrTipp);
         assertThat(userResult.get(1).getTabPos()).isEqualTo(2);
         assertThat(userResult.get(1).getUserWin()).isEqualTo(0);
         assertThat(userResult.get(1).getUserTotoWin()).isEqualTo(6);
         assertThat(userResult.get(1).getTicket()).isEqualTo(0);
 
-        assertThat(userResult.get(2).getUser().getNickname()).isEqualTo(peter);
+        assertThat(userResult.get(2).getNickname().getNickname()).isEqualTo(peter);
         assertThat(userResult.get(2).getTabPos()).isEqualTo(3);
         assertThat(userResult.get(2).getUserWin()).isEqualTo(3);
         assertThat(userResult.get(2).getUserTotoWin()).isEqualTo(0);

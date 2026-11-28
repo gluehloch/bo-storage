@@ -59,7 +59,7 @@ public final class UserPointsComparator implements Comparator<UserResult> {
             } else if (u1.getUserWin() < u2.getUserWin()) {
                 retcode = 1;
             } else if (u1.getUserWin() == u2.getUserWin()) {
-                retcode = u1.getUser().getNickname().compareTo(u2.getUser().getNickname());
+                retcode = u1.getNickname().getNickname().compareTo(u2.getNickname().getNickname());
             } else {
                 throw new IllegalStateException();
             }
@@ -67,11 +67,11 @@ public final class UserPointsComparator implements Comparator<UserResult> {
 
         if (log.isDebugEnabled()) {
             if (retcode < 0) {
-                log.debug("{} > {}", u1.getUser().getNickname(), u2.getUser().getNickname());
+                log.debug("{} > {}", u1.getNickname().getNickname(), u2.getNickname().getNickname());
             } else if (retcode > 0) {
-                log.debug("{} > {}", u2.getUser().getNickname(), u1.getUser().getNickname());
+                log.debug("{} > {}", u2.getNickname().getNickname(), u1.getNickname().getNickname());
             } else {
-                log.debug("{} == {}", u1.getUser().getNickname(), u2.getUser().getNickname());
+                log.debug("{} == {}", u1.getNickname().getNickname(), u2.getNickname().getNickname());
             }
         }
 
