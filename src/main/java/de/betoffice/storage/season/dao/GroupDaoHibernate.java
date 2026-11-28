@@ -71,7 +71,7 @@ public class GroupDaoHibernate extends AbstractCommonDao<GroupEntity> implements
     @Override
     public List<GroupEntity> findAll() {
         List<GroupEntity> groups = getEntityManager()
-                .createQuery("select g from GroupEntity", GroupEntity.class).getResultList();
+                .createQuery("select g from GroupEntity g", GroupEntity.class).getResultList();
         return groups;
     }
 

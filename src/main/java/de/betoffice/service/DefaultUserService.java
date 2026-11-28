@@ -77,18 +77,19 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
     }
 
     @Override
-    public Optional<UserEntity> findUser(Nickname nickname) {
-        return userDao.findByNickname(nickname);
+    public Optional<UserProfileDto> findUser(Nickname nickname) {
+        return userDao.findByNickname(nickname).map(UserProfileDtoMapper::map);
     }
 
     @Override
-    public List<UserEntity> findAllUsers() {
-        return userDao.findAll();
+    public List<UserProfileDto> findAllUsers() {
+        return userDao.findAll().stream().map(UserProfileDtoMapper::map).toList();
     }
 
     @Override
-    public UserEntity findUser(long userId) {
-        return userDao.findById(userId);
+    public UserProfileDto findUser(long userId) {
+        return Optional.ofNullable(userDao.findById(userId)).map(UserProfileDtoMapper::map)
+                .orElseThrow(() -> new IllegalArgumentException("User with ID " + userId + " not found"));
     }
 
     @Override
@@ -98,8 +99,8 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
     }
 
     @Override
-    public Page<UserEntity> findUsers(String nicknameFilter, Pageable pageable) {
-        return userDao.findAll(nicknameFilter, pageable);
+    public Page<UserProfileDto> findUsers(String nicknameFilter, Pageable pageable) {
+        return userDao.findAll(nicknameFilter, pageable).map(UserProfileDtoMapper::map);
     }
 
     @Override
@@ -197,16 +198,19 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
 
     @Override
     @Transactional
-    public Optional<UserEntity> abortMailAddressChange(final Nickname nickname) {
-        return userDao.findByNickname(nickname).map(u -> u.abortEmailChange());
+    public Optional<UserProfileDto> abortMailAddressChange(final Nickname nickname) {
+        return userDao.findByNickname(nickname)
+                .map(u -> u.abortEmailChange())
+                .map(UserProfileDtoMapper::map);
     }
 
     @Override
     @Transactional
-    public Optional<UserEntity> resubmitConfirmationMail(final Nickname nickname) {
+    public Optional<UserProfileDto> resubmitConfirmationMail(final Nickname nickname) {
         return userDao.findByNickname(nickname)
                 .filter(u -> u.getChangeSend() < 5)
-                .map(u -> sendUserProfileChangeMailNotification.send(u));
+                .map(u -> sendUserProfileChangeMailNotification.send(u))
+                .map(UserProfileDtoMapper::map);
     }
 
     private UserEntity persistUser(UserCreateCommand userCreateCommand) {

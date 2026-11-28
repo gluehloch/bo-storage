@@ -31,6 +31,7 @@ import org.springframework.data.domain.Pageable;
 
 import de.betoffice.service.request.UserCreateCommand;
 import de.betoffice.service.request.UserUpdateCommand;
+import de.betoffice.storage.tip.UserPointsComparator;
 import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserChangeTokenDto;
 import de.betoffice.storage.user.entity.UserEntity;
@@ -46,14 +47,14 @@ public interface UserService {
      * @param  pageable       paging parameter
      * @return                list of users
      */
-    Page<UserEntity> findUsers(String nicknameFilter, Pageable pageable);
+    Page<UserProfileDto> findUsers(String nicknameFilter, Pageable pageable);
 
     /**
      * Liefert alle bekannten Teilnehmer zurück.
      *
      * @return Die bekannten Teilnehmer.
      */
-    List<UserEntity> findAllUsers();
+    List<UserProfileDto> findAllUsers();
 
     /**
      * Find a user by nickname.
@@ -61,7 +62,7 @@ public interface UserService {
      * @param  nickname user identified by nickname
      * @return          a user
      */
-    Optional<UserEntity> findUser(Nickname nickname);
+    Optional<UserProfileDto> findUser(Nickname nickname);
 
     /**
      * Neuanlage eines Teilnehmers.
@@ -101,7 +102,7 @@ public interface UserService {
      * @param  nickname Nutzerkürzel
      * @return          Der betroffene Nutzer
      */
-    Optional<UserEntity> resubmitConfirmationMail(Nickname nickname);
+    Optional<UserProfileDto> resubmitConfirmationMail(Nickname nickname);
 
     /**
      * Nimmt den Email-Änderungswunsch wieder zurück.
@@ -109,7 +110,7 @@ public interface UserService {
      * @param  nickname Nutzerkürzel
      * @return          Der nicht geänderte Nutzer
      */
-    Optional<UserEntity> abortMailAddressChange(Nickname nickname);
+    Optional<UserProfileDto> abortMailAddressChange(Nickname nickname);
 
     /**
      * Sucht nach einem Teilnehmer.
@@ -117,7 +118,7 @@ public interface UserService {
      * @param  userId Die Teilnehmer ID
      * @return        Ein Teilnehmer
      */
-    UserEntity findUser(long userId);
+    UserProfileDto findUser(long userId);
 
     /**
      * Sucht nach einem Teilnehmer anhand seine Change-Tokens.
