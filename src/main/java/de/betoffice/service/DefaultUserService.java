@@ -44,6 +44,7 @@ import de.betoffice.service.resolver.UserResolver;
 import de.betoffice.storage.time.DateTimeProvider;
 import de.betoffice.storage.user.UserDao;
 import de.betoffice.storage.user.entity.Nickname;
+import de.betoffice.storage.user.entity.UserChangeTokenDto;
 import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.storage.user.entity.UserProfileDtoMapper;
@@ -91,8 +92,9 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
     }
 
     @Override
-    public Optional<UserEntity> findUserByChangeToken(String changeToken) {
-        return userDao.findByChangeToken(changeToken);
+    public ServiceResult<UserChangeTokenDto> findUserByChangeToken(String changeToken) {
+        final Optional<UserEntity> userEntity = userDao.findByChangeToken(changeToken);
+        return ServiceResult.of(userEntity.map(ue -> new UserChangeTokenDto(ue.getNickname(), ue.getChangeToken())));
     }
 
     @Override
@@ -163,14 +165,15 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
 
     @Override
     @Transactional
-    public ServiceResult<UserEntity> confirmMailAddressChange(final Nickname nickname, final String changeToken) {
-        final Optional<UserEntity> optionalUser = userDao.findByNickname(nickname);
+    public ServiceResult<UserProfileDto> confirmMailAddressChange(final UserChangeTokenDto userChangeTokenDto) {
+        final Optional<UserEntity> optionalUser = userDao.findByNickname(userChangeTokenDto.nickname());
         if (optionalUser.isEmpty()) {
-            return ServiceResult.failureWithFormattedError(MessageType.USER_NOT_FOUND, nickname.toString());
+            return ServiceResult.failureWithFormattedError(MessageType.USER_NOT_FOUND,
+                    userChangeTokenDto.nickname().toString());
         }
 
         final UserEntity user = optionalUser.get();
-        if (Objects.equals(changeToken, user.getChangeToken())) {
+        if (Objects.equals(userChangeTokenDto.changeToken(), user.getChangeToken())) {
             final var changeDateTime = user.getChangeDateTime();
             final ZonedDateTime changeDateTimePlusTenMinutes = changeDateTime.plusMinutes(10);
             // --- mailChange --- +10m --- now
@@ -183,13 +186,13 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
                 return ServiceResult.failure(MessageType.EMAIL_CHANGE_DATETIME_EXPIRED);
             }
         } else {
-            LOG.warn("Unable to confirm email change. ChangeTokens are different. {} vs {}", changeToken,
+            LOG.warn("Unable to confirm email change. ChangeTokens are different. {} vs {}",
+                    userChangeTokenDto.changeToken(),
                     user.getChangeToken());
-            throw new IllegalArgumentException("Unable to confirm email change. ChangeTokens are different.");
+            return ServiceResult.failure(MessageType.EMAIL_CHANGE_TOKEN_MISMATCH);
         }
 
-        // TODO
-        return null;
+        return ServiceResult.success(UserProfileDtoMapper.map(user));
     }
 
     @Override

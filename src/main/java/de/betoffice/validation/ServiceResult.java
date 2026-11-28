@@ -49,6 +49,18 @@ public interface ServiceResult<T> {
 
     boolean isSuccessful();
 
+    static <T> ServiceResult<T> of(final Optional<T> result) {
+        return of(result, ValidationMessages.empty());
+    }
+
+    static <T> ServiceResult<T> of(final Optional<T> result, final ValidationMessages messages) {
+        if (result.isPresent()) {
+            return ServiceResult.success(result.get());
+        } else {
+            return ServiceResult.failure(messages);
+        }
+    }
+
     static ServiceResult<Void> success() {
         return DefaultServiceResult.success();
     }

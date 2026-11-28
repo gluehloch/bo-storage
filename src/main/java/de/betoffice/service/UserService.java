@@ -32,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import de.betoffice.service.request.UserCreateCommand;
 import de.betoffice.service.request.UserUpdateCommand;
 import de.betoffice.storage.user.entity.Nickname;
+import de.betoffice.storage.user.entity.UserChangeTokenDto;
 import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.validation.ServiceResult;
@@ -89,11 +90,10 @@ public interface UserService {
     /**
      * Bestätigt die Änderung der Mail Adresse.
      *
-     * @param  nickname    Nutzerkürzel
-     * @param  changeToken Das Token für die Änderung der Mail Adresse
+     * @param  userChangeTokenDto Das Token mit der Nutzer seine Mail-Änderung quittieren kann.
      * @return             Der geänderte Nutzer
      */
-    ServiceResult<UserEntity> confirmMailAddressChange(Nickname nickname, String changeToken);
+    ServiceResult<UserProfileDto> confirmMailAddressChange(UserChangeTokenDto userChangeTokenDto);
 
     /**
      * Versendet die Bestätigungs Mail noch einmal an das neue Email Postfach.
@@ -125,6 +125,6 @@ public interface UserService {
      * @param  changeToken Das Token mit der Nutzer seine Mail-Änderung quittieren kann.
      * @return
      */
-    Optional<UserEntity> findUserByChangeToken(String changeToken);
+    ServiceResult<UserChangeTokenDto> findUserByChangeToken(String changeToken);
 
 }

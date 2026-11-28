@@ -53,8 +53,10 @@ public class ValidationMessage {
         COMMUNITY_NOT_FOUND("Die Community %s ist nicht bekannt."),
         COMMUNITY_CANNOT_BE_DELETED_CAUSE_OF_MEMBERS(
                 "Die Community %s kann nicht gelöscht werden, da ihr Mitglieder zugeordnet sind."),
+
         EMAIL_CHANGE_DATETIME_IS_IN_THE_FUTURE("Der Bestätigungsmail wurde in der Zukunft verschickt."),
         EMAIL_CHANGE_DATETIME_EXPIRED("Die Bestätigungslink für die Änderung der Email-Adresse ist nicht mehr gültig."),
+        EMAIL_CHANGE_TOKEN_MISMATCH("Die Bestätigungstoken für die Änderung der Email-Adresse stimmen nicht überein."),
 
         USER_NOT_FOUND("Der Nutzer %s ist nicht bekannt."),
         USER_NICKNAME_IS_NOT_SET("Nickname ist nicht gesetzt."),
