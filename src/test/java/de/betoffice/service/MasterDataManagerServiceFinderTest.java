@@ -38,7 +38,7 @@ import de.betoffice.dao.hibernate.AbstractDaoTestSupport;
 import de.betoffice.storage.group.entity.GroupTypeEntity;
 import de.betoffice.storage.team.TeamAlias;
 import de.betoffice.storage.team.entity.TeamEntity;
-import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 
 /**
  * Test for class {@link DefaultMasterDataManagerService}.
@@ -112,7 +112,7 @@ public class MasterDataManagerServiceFinderTest extends AbstractDaoTestSupport {
 
     @Test
     public void testFindAllUsers() {
-        List<UserEntity> users = userService.findAllUsers();
+        List<UserProfileDto> users = userService.findAllUsers();
         assertThat(users.size()).isEqualTo(45);
     }
 

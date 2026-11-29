@@ -59,7 +59,7 @@ public final class UserPointsComparator implements Comparator<UserResult> {
             } else if (u1.getUserWin() < u2.getUserWin()) {
                 retcode = 1;
             } else if (u1.getUserWin() == u2.getUserWin()) {
-                retcode = u1.getNickname().getNickname().compareTo(u2.getNickname().getNickname());
+                retcode = u1.getNickname().compareTo(u2.getNickname());
             } else {
                 throw new IllegalStateException();
             }

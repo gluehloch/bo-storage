@@ -33,6 +33,7 @@ import de.betoffice.storage.hibernate.AbstractCommonDao;
 import de.betoffice.storage.season.GameTippDao;
 import de.betoffice.storage.season.entity.GameEntity;
 import de.betoffice.storage.tip.GameTippEntity;
+import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
 
 /**
@@ -76,7 +77,7 @@ public class GameTippDaoHibernate extends AbstractCommonDao<GameTippEntity> impl
             + "    join fetch tipp.user user "
             + "where "
             + "    round.id = :roundId "
-            + "    and user.id = :userId";
+            + "    and user.nickname = :nickname";
 
     private static final String QUERY_ROUND_AND_TIPPS_BY_ROUND = "select "
             + "    tipp "
@@ -115,11 +116,11 @@ public class GameTippDaoHibernate extends AbstractCommonDao<GameTippEntity> impl
     }
 
     @Override
-    public List<GameTippEntity> find(long roundId, long userId) {
+    public List<GameTippEntity> find(long roundId, Nickname nickname) {
         List<GameTippEntity> tipps = getEntityManager()
                 .createQuery(QUERY_ROUND_AND_TIPPS_BY_USER_AND_ROUND, GameTippEntity.class)
                 .setParameter("roundId", roundId)
-                .setParameter("userId", userId)
+                .setParameter("nickname", nickname)
                 .getResultList();
         return tipps;
     }

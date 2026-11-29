@@ -226,7 +226,7 @@ public class DefaultTippService extends AbstractManagerService implements TippSe
             throw newException(unknwonRoundId(tippDto.getRoundId()));
         }
 
-        List<GameTippEntity> predefinedTipps = gameTippDao.find(gameList, user);
+        List<GameTippEntity> predefinedTipps = gameTippDao.find(gameList, user.getNickname());
 
         for (GameTippDto gameTippDto : tippDto.getGameTipps()) {
             GameEntity game = matchDao.findById(gameTippDto.getGameId());
@@ -250,7 +250,7 @@ public class DefaultTippService extends AbstractManagerService implements TippSe
             }
         }
 
-        return gameTippDao.find(gameList, user);
+        return gameTippDao.find(gameList, user.getNickname());
     }
 
     /**
@@ -271,13 +271,14 @@ public class DefaultTippService extends AbstractManagerService implements TippSe
 
     @Override
     public Optional<GameTippEntity> findTipp(GameEntity game, Nickname user) {
-        final UserEntity userEntity = userDao.findByNickname(user).orElseThrow(() -> newException(unknwonUser(user.getNickname())));
+        final UserEntity userEntity = userDao.findByNickname(user)
+                .orElseThrow(() -> newException(unknwonUser(user.getNickname())));
         return gameTippDao.find(game, userEntity);
     }
 
     @Override
-    public List<GameTippEntity> findTipps(long roundId, long userId) {
-        return gameTippDao.find(roundId, userId);
+    public List<GameTippEntity> findTipps(long roundId, Nickname nickname) {
+        return gameTippDao.find(roundId, nickname);
     }
 
     @Override
@@ -319,7 +320,7 @@ public class DefaultTippService extends AbstractManagerService implements TippSe
     public UserResultOfDay getUserPoints(GameListEntity round, UserEntity user) {
         UserResultOfDay urod = new UserResultOfDay();
 
-        List<GameTippEntity> tippsByRoundAndUser = findTipps(round, user);
+        List<GameTippEntity> tippsByRoundAndUser = findTipps(round, user.getNickname());
 
         urod.setUser(user);
         for (GameTippEntity gameTipp : tippsByRoundAndUser) {

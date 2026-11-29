@@ -39,7 +39,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.betoffice.conf.BetofficeTestConfig;
 import de.betoffice.database.data.DatabaseTestData.DataLoader;
-import de.betoffice.mail.NotificationType;
 import de.betoffice.service.request.UserCreateCommand;
 import de.betoffice.service.request.UserUpdateCommand;
 import de.betoffice.storage.user.entity.Nickname;
@@ -84,11 +83,11 @@ class CommunityServiceUserTest {
         createUser("Frosch", "Andre", "Winkler");
         createUser("Peter", "Peter", "Groth");
 
-        List<UserEntity> users = userService.findAllUsers();
+        List<UserProfileDto> users = userService.findAllUsers();
 
         assertThat(users).hasSize(2);
-        assertThat(users.get(0).getNickname().value()).isEqualTo("Frosch");
-        assertThat(users.get(1).getNickname().value()).isEqualTo("Peter");
+        assertThat(users.get(0).getNickname()).isEqualTo("Frosch");
+        assertThat(users.get(1).getNickname()).isEqualTo("Peter");
     }
 
     @Test
@@ -117,17 +116,17 @@ class CommunityServiceUserTest {
         final ServiceResult<UserProfileDto> update = userService.update(userUpdateCommand);
         assertThat(update.isSuccessful()).isTrue();
 
-        final Optional<UserEntity> userDarkside = userService.findUser(Nickname.of("Darkside"));
+        final Optional<UserProfileDto> userDarkside = userService.findUser(Nickname.of("Darkside"));
         assertThat(userDarkside).isEmpty();
 
-        Optional<UserEntity> anotherFrosch = userService.findUser(Nickname.of(frosch.getNickname()));
+        final Optional<UserProfileDto> anotherFrosch = userService.findUser(Nickname.of(frosch.getNickname()));
         assertThat(anotherFrosch).isPresent().hasValueSatisfying(u -> {
-            assertThat(u.getNickname().value()).isEqualTo(frosch.getNickname());
+            assertThat(u.getNickname()).isEqualTo(frosch.getNickname());
             assertThat(u.getSurname()).isEqualTo("Andre-Update");
             assertThat(u.getName()).isEqualTo("Winkler-Update");
-            assertThat(u.getEmail()).isEqualTo(frosch.getMail());
+            assertThat(u.getMail()).isEqualTo(frosch.getMail());
             assertThat(u.getPhone()).isEqualTo(frosch.getPhone());
-            assertThat(u.getNotification()).isEqualTo(NotificationType.NONE);
+            assertThat(u.isEmailNotificationEnabled()).isFalse();
             assertThat(u).isNotEqualTo(peter);
         });
     }
@@ -138,23 +137,22 @@ class CommunityServiceUserTest {
         final UserProfileDto peter = createUser("Peter", "Peter", "Groth");
 
         userService.deleteUser(Nickname.of(frosch.getNickname()));
-        List<UserEntity> users = userService.findAllUsers();
+        final List<UserProfileDto> users = userService.findAllUsers();
 
         assertThat(users).hasSize(1);
-        assertThat(users.get(0).getNickname().value()).isEqualTo(peter.getNickname());
+        assertThat(users.get(0).getNickname()).isEqualTo(peter.getNickname());
 
         userService.deleteUser(Nickname.of(peter.getNickname()));
-        users = userService.findAllUsers();
-
-        assertThat(users.size()).isEqualTo(0);
+        final List<UserProfileDto> users2 = userService.findAllUsers();
+        assertThat(users2.size()).isEqualTo(0);
     }
 
     private UserProfileDto createUser(String nickname, String surname, String name) {
         UserCreateCommand createUserCommand = new UserCreateCommand(
-                nickname, 
-                surname, 
-                name, 
-                "another@email.com", 
+                nickname,
+                surname,
+                name,
+                "another@email.com",
                 "password",
                 "phone");
         ServiceResult<UserProfileDto> serviceResult = userService.create(createUserCommand);

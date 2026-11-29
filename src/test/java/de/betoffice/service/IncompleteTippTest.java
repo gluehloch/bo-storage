@@ -49,7 +49,6 @@ import de.betoffice.storage.tip.GameTippEntity;
 import de.betoffice.storage.tip.TippDto;
 import de.betoffice.storage.tip.TippStatusType;
 import de.betoffice.storage.user.entity.Nickname;
-import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.test.DateTimeDummyProducer;
 
@@ -84,8 +83,8 @@ public class IncompleteTippTest extends AbstractServiceTest {
         GameListEntity roundGames = seasonManagerService.findRoundGames(round.getId()).orElseThrow();
         assertThat(roundGames.size()).isEqualTo(2);
 
-        UserEntity user = userService.findUser(nicknameUserA).orElseThrow();
-        tippService.createOrUpdateTipp("1", luebeckRwe, user.getNickname(), GameResult.of(1, 0), TippStatusType.USER);
+        UserProfileDto user = userService.findUser(nicknameUserA).orElseThrow();
+        tippService.createOrUpdateTipp("1", luebeckRwe, user.toNickname(), GameResult.of(1, 0), TippStatusType.USER);
 
         //
         // Tipp für Lübeck-RWE vorhanden: 1:0. Es wird versucht den Tipp nachträglich zu ändern.
@@ -98,9 +97,9 @@ public class IncompleteTippTest extends AbstractServiceTest {
         tippService.validateKickOffTimeAndAddTipp(tippDto);
 
         assertThat(tippService.findTipps(round.getId())).hasSize(1);
-        List<GameTippEntity> tipps = tippService.findTipps(round, user);
+        List<GameTippEntity> tipps = tippService.findTipps(round, user.toNickname());
         assertThat(tipps).hasSize(1);
-        assertThat(tipps.get(0).getUser()).isEqualTo(user);
+        assertThat(tipps.get(0).getUser().getNickname()).isEqualTo(user.toNickname());
         assertThat(tipps.get(0).getTipp().getHomeGoals()).isEqualTo(1);
         assertThat(tipps.get(0).getTipp().getGuestGoals()).isEqualTo(0);
     }

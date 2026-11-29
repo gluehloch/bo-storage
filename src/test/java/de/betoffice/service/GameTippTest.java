@@ -364,9 +364,12 @@ class GameTippTest extends AbstractServiceTest {
                 "TDKB Bundesliga 1999/2000", "1999/2000",
                 userA.toNickname()));
 
-        List<UserEntity> users = userService.findAllUsers();
+        final List<UserProfileDto> users = userService.findAllUsers();
 
-        Set<Nickname> nicknames = users.stream().map(u -> u.getNickname()).collect(Collectors.toSet());
+        Set<Nickname> nicknames = users.stream()
+                .map(u -> u.getNickname())
+                .map(Nickname::of)
+                .collect(Collectors.toSet());
         communityService.addMembers(communityReference, nicknames);
 
         tippService.createOrUpdateTipp(JUNIT_TOKEN, game, userA.toNickname(), gr10, TippStatusType.USER);

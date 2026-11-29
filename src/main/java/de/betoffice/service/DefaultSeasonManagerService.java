@@ -267,7 +267,8 @@ public class DefaultSeasonManagerService extends AbstractManagerService implemen
 
     @Override
     @Transactional
-    public GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam, TeamEntity guestTeam) {
+    public GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam,
+            TeamEntity guestTeam) {
         GameListEntity gamelist = roundDao.findById(round.getId());
         GameEntity match = new GameEntity();
         match.setDateTime(date);
@@ -578,7 +579,7 @@ public class DefaultSeasonManagerService extends AbstractManagerService implemen
 
     @Override
     public List<GameTippEntity> findTipps(GameListEntity round, UserEntity user) {
-        return gameTippDao.find(round, user);
+        return gameTippDao.find(round, user.getNickname());
     }
 
     @Override

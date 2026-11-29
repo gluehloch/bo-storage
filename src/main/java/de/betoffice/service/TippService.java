@@ -64,7 +64,8 @@ public interface TippService {
      * @param  status Tipp-Status.
      * @return        Der erstellte {@link GameTippEntity}.
      */
-    GameTippEntity createOrUpdateTipp(String token, GameEntity match, Nickname user, GameResult tipp, TippStatusType status);
+    GameTippEntity createOrUpdateTipp(String token, GameEntity match, Nickname user, GameResult tipp,
+            TippStatusType status);
 
     /**
      * Legt die Tipps für einen kompletten Spieltag in der Datenbank an. <b>ACHTUNG:</b> Es findet keine Prüfung statt,
@@ -114,8 +115,8 @@ public interface TippService {
      * @param  user  Die Spieltipps von diesem User suchen.
      * @return       Die Spieltipps.
      */
-    default List<GameTippEntity> findTipps(GameListEntity round, UserEntity user) {
-        return findTipps(round.getId(), user.getId());
+    default List<GameTippEntity> findTipps(GameListEntity round, Nickname nickname) {
+        return findTipps(round.getId(), nickname);
     }
 
     /**
@@ -125,7 +126,7 @@ public interface TippService {
      * @param  userId  Die Spieltipps von diesem User suchen.
      * @return         Die Spieltipps.
      */
-    List<GameTippEntity> findTipps(long roundId, long userId);
+    List<GameTippEntity> findTipps(long roundId, Nickname nickname);
 
     /**
      * Liefert alle Spieltipps zu einem Spieltag.

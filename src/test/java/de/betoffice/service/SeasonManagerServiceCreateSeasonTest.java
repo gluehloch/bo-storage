@@ -301,64 +301,64 @@ class SeasonManagerServiceCreateSeasonTest extends AbstractServiceTest {
         // Frosch 2:0 | 1:1 || 1:1 | 1:1 || 1:2 | 0:1
         //
 
-        UserEntity userFrosch = userService.findUser(frosch).orElseThrow();
-        UserEntity userPeter = userService.findUser(peter).orElseThrow();
-        UserEntity userMrTipp = userService.findUser(mrTipp).orElseThrow();
+        UserProfileDto userFrosch = userService.findUser(frosch).orElseThrow();
+        UserProfileDto userPeter = userService.findUser(peter).orElseThrow();
+        UserProfileDto userMrTipp = userService.findUser(mrTipp).orElseThrow();
 
         GameListEntity round_01 = seasonManagerService.findRound(buli_2010, 0).orElseThrow();
         GameListEntity round_02 = seasonManagerService.findRound(buli_2010, 1).orElseThrow();
         GameListEntity round_03 = seasonManagerService.findRound(buli_2010, 2).orElseThrow();
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userFrosch.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userFrosch.toNickname(),
                 List.of(new GameResult(2, 0), new GameResult(1, 1)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userFrosch.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userFrosch.toNickname(),
                 List.of(new GameResult(1, 1), new GameResult(1, 1)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userFrosch.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userFrosch.toNickname(),
                 List.of(new GameResult(1, 2), new GameResult(0, 1)), TippStatusType.USER);
 
         //
         // Peter
         //
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userPeter.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userPeter.toNickname(),
                 List.of(new GameResult(1, 1), new GameResult(1, 1)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userPeter.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userPeter.toNickname(),
                 List.of(new GameResult(2, 1), new GameResult(2, 1)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userPeter.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userPeter.toNickname(),
                 List.of(new GameResult(1, 2), new GameResult(0, 1)), TippStatusType.USER);
 
         //
         // mrTipp
         //
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userMrTipp.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_01, userMrTipp.toNickname(),
                 List.of(new GameResult(2, 1), new GameResult(0, 0)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userMrTipp.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_02, userMrTipp.toNickname(),
                 List.of(new GameResult(2, 2), new GameResult(2, 2)), TippStatusType.USER);
 
-        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userMrTipp.getNickname(),
+        tippService.createOrUpdateTipp(JUNIT_TOKEN, round_03, userMrTipp.toNickname(),
                 List.of(new GameResult(1, 3), new GameResult(0, 2)), TippStatusType.USER);
 
         //
         // Calculate user ranking
         //
         List<UserResult> userResult = communityCalculatorService.calculateRanking(communityReference);
-        assertThat(userResult.get(0).getNickname().getNickname()).isEqualTo(frosch);
+        assertThat(userResult.get(0).getNickname().getNickname()).isEqualTo(frosch.getNickname());
         assertThat(userResult.get(0).getTabPos()).isEqualTo(1);
         assertThat(userResult.get(0).getUserWin()).isEqualTo(6);
         assertThat(userResult.get(0).getUserTotoWin()).isEqualTo(0);
         assertThat(userResult.get(0).getTicket()).isEqualTo(0);
 
-        assertThat(userResult.get(1).getNickname().getNickname()).isEqualTo(mrTipp);
+        assertThat(userResult.get(1).getNickname().getNickname()).isEqualTo(mrTipp.getNickname());
         assertThat(userResult.get(1).getTabPos()).isEqualTo(2);
         assertThat(userResult.get(1).getUserWin()).isEqualTo(0);
         assertThat(userResult.get(1).getUserTotoWin()).isEqualTo(6);
         assertThat(userResult.get(1).getTicket()).isEqualTo(0);
 
-        assertThat(userResult.get(2).getNickname().getNickname()).isEqualTo(peter);
+        assertThat(userResult.get(2).getNickname().getNickname()).isEqualTo(peter.getNickname());
         assertThat(userResult.get(2).getTabPos()).isEqualTo(3);
         assertThat(userResult.get(2).getUserWin()).isEqualTo(3);
         assertThat(userResult.get(2).getUserTotoWin()).isEqualTo(0);
