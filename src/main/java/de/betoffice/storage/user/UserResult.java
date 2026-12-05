@@ -1,7 +1,7 @@
 /*
  * ============================================================================
  * Project betoffice-storage
- * Copyright (c) 2000-2022 by Andre Winkler. All rights reserved.
+ * Copyright (c) 2000-2026 by Andre Winkler. All rights reserved.
  * ============================================================================
  *          GNU GENERAL PUBLIC LICENSE
  *  TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
@@ -26,7 +26,7 @@ package de.betoffice.storage.user;
 
 import org.slf4j.Logger;
 
-import de.betoffice.storage.user.entity.User;
+import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.util.LoggerFactory;
 
 /**
@@ -49,7 +49,7 @@ public class UserResult {
     public static final long nZeroValue = 0;
 
     /** Der zugeordnete Teilnehmer/Tipper/User */
-    private final User user;
+    private final Nickname nickname;
 
     /** Anzahl der 'Toto Tipp richtig'. */
     private int totoWin = 0;
@@ -68,8 +68,8 @@ public class UserResult {
      *
      * @param _user Der Teilnehmer.
      */
-    public UserResult(final User _user) {
-        user = _user;
+    public UserResult(final Nickname _user) {
+        nickname = _user;
     }
 
     public void setUserWin(final int _n) {
@@ -95,8 +95,8 @@ public class UserResult {
         tabPos = 0;
     }
 
-    public User getUser() {
-        return user;
+    public Nickname getNickname() {
+        return nickname;
     }
 
     public int getUserWin() {
@@ -128,7 +128,7 @@ public class UserResult {
      */
     public String toString() {
         StringBuilder buf = new StringBuilder("[class=UserResult; ");
-        buf.append("User: ").append(user);
+        buf.append("User: ").append(nickname);
         buf.append(", #10 Pts: ").append(getUserTotoWin());
         buf.append(", #13 Pts: ").append(getUserWin());
         buf.append(", #Tickets: ").append(getTicket());
@@ -145,11 +145,11 @@ public class UserResult {
     public boolean equals(final Object object) {
         if (object == null) {
             return false;
-        } else if (!(object instanceof User)) {
+        } else if (!(object instanceof UserResult)) {
             return false;
         } else {
-            User user = (User) object;
-            return (user.getNickname().equals(getUser().getNickname()));
+            UserResult userResult = (UserResult) object;
+            return (userResult.getNickname().equals(nickname));
         }
     }
 
@@ -158,7 +158,7 @@ public class UserResult {
      */
     public int hashCode() {
         int result = 17;
-        result = 37 * result + getUser().getNickname().hashCode();
+        result = 37 * result + getNickname().getNickname().hashCode();
         return result;
     }
 
