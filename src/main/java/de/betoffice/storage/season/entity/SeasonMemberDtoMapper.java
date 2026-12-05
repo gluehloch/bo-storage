@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Project betoffice-storage Copyright (c) 2017-2022 by Andre Winkler. All rights
+ * Project betoffice-storage Copyright (c) 2017-2026 by Andre Winkler. All rights
  * reserved.
  * ============================================================================
  * GNU GENERAL PUBLIC LICENSE TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND
@@ -27,6 +27,7 @@ import java.util.Collection;
 import java.util.List;
 
 import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 
 /**
  * Map {@link User} to {@link SeasonMemberDto}.
@@ -35,14 +36,27 @@ import de.betoffice.storage.user.entity.UserEntity;
  */
 public class SeasonMemberDtoMapper {
 
+    public static SeasonMemberDto map(UserProfileDto user, SeasonMemberDto seasonMemberJson) {
+        seasonMemberJson.setNickname(user.getNickname());
+        return seasonMemberJson;
+    }
+
     public static SeasonMemberDto map(UserEntity user, SeasonMemberDto seasonMemberJson) {
-        seasonMemberJson.setId(user.getId());
         seasonMemberJson.setNickname(user.getNickname().value());
         return seasonMemberJson;
     }
 
-    public static List<SeasonMemberDto> map(Collection<UserEntity> users) {
+    public static List<SeasonMemberDto> mapUserProfile(Collection<UserProfileDto> users) {
         return users.stream().map(SeasonMemberDtoMapper::map).toList();
+
+    }
+
+    public static List<SeasonMemberDto> mapUserEntity(Collection<UserEntity> users) {
+        return users.stream().map(SeasonMemberDtoMapper::map).toList();
+    }
+
+    private static SeasonMemberDto map(UserProfileDto user) {
+        return map(user, new SeasonMemberDto());
     }
 
     private static SeasonMemberDto map(UserEntity user) {

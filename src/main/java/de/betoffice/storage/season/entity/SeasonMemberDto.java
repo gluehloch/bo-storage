@@ -23,14 +23,12 @@
 
 package de.betoffice.storage.season.entity;
 
-import de.betoffice.storage.AbstractIdentifier;
-
 /**
- * A tipp member of a season.
+ * A community member of a season.
  * 
  * @author Andre Winkler
  */
-public class SeasonMemberDto extends AbstractIdentifier {
+public class SeasonMemberDto {
 
     private String nickname;
 
@@ -42,8 +40,7 @@ public class SeasonMemberDto extends AbstractIdentifier {
     }
 
     /**
-     * @param nickname
-     *            the nickname to set
+     * @param nickname the nickname to set
      */
     public void setNickname(String nickname) {
         this.nickname = nickname;

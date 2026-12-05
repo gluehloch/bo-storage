@@ -104,8 +104,8 @@ public interface CommunityService {
     /**
      * Delete community.
      * 
-     * @param communityRef the community name to delete
-     * @return service result and the deleted community
+     * @param  communityRef the community name to delete
+     * @return              service result and the deleted community
      */
     ServiceResult<Void> delete(CommunityReference communityRef);
 
@@ -126,6 +126,15 @@ public interface CommunityService {
      * @return
      */
     ServiceResult<CommunityDto> addMembers(CommunityReference communityRef, Set<Nickname> nicknames);
+
+    /**
+     * Find potential community members: All users that are not already members of the community.
+     * 
+     * @param  communityRef
+     * @param  nickname
+     * @return
+     */
+    ServiceResult<CommunityDto> findPotentialCommunityMembers(CommunityReference communityRef, Nickname nickname);
 
     /**
      * Remove a community member.

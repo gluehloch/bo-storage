@@ -182,7 +182,10 @@ public class DefaultCommunityService extends AbstractManagerService implements C
 
     @Override
     @Transactional
-    public ServiceResult<CommunityDto> addMembers(CommunityReference communityReference, Set<Nickname> nicknames) {
+    public ServiceResult<CommunityDto> addMembers(
+            final CommunityReference communityReference,
+            final Set<Nickname> nicknames) {
+
         final ValidationMessagesBuilder vmb = new ValidationMessagesBuilder();
         final Optional<AddMembersResolved> resolved = validateAndResolveAddMembers(vmb, communityReference, nicknames);
 
@@ -198,7 +201,7 @@ public class DefaultCommunityService extends AbstractManagerService implements C
 
     @Override
     @Transactional
-    public CommunityDto removeMember(CommunityReference reference, Nickname nickname) {
+    public CommunityDto removeMember(final CommunityReference reference, final Nickname nickname) {
         UserEntity user = userDao.findByNickname(nickname).orElseThrow();
         CommunityEntity community = communityDao.find(reference).orElseThrow();
         community.removeMember(user);
@@ -208,11 +211,19 @@ public class DefaultCommunityService extends AbstractManagerService implements C
 
     @Override
     @Transactional
-    public CommunityDto removeMembers(CommunityReference reference, Set<Nickname> nicknames) {
+    public CommunityDto removeMembers(final CommunityReference reference, final Set<Nickname> nicknames) {
         nicknames.stream().forEach(nickname -> {
             removeMember(reference, nickname);
         });
         return CommunityDtoMapper.map(communityDao.find(reference).orElseThrow());
+    }
+
+    @Override
+    public ServiceResult<CommunityDto> findPotentialCommunityMembers(
+            final CommunityReference communityRef,
+            final Nickname nickname) {
+
+        return null;
     }
 
     private Optional<CreateCommunityResolved> validateAndResolveCreateCommunity(
