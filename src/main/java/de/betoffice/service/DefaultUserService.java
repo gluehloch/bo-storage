@@ -93,12 +93,6 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
     }
 
     @Override
-    public ServiceResult<UserChangeTokenDto> findUserByChangeToken(String changeToken) {
-        final Optional<UserEntity> userEntity = userDao.findByChangeToken(changeToken);
-        return ServiceResult.of(userEntity.map(ue -> new UserChangeTokenDto(ue.getNickname(), ue.getChangeToken())));
-    }
-
-    @Override
     public Page<UserProfileDto> findUsers(String nicknameFilter, Pageable pageable) {
         return userDao.findAll(nicknameFilter, pageable).map(UserProfileDtoMapper::map);
     }
@@ -166,7 +160,24 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
 
     @Override
     @Transactional
-    public ServiceResult<UserProfileDto> confirmMailAddressChange(final UserChangeTokenDto userChangeTokenDto) {
+    public ServiceResult<UserProfileDto> confirmMailAddressChange(final String changeToken) {
+        final ServiceResult<UserChangeTokenDto> userByChangeToken = findUserByChangeToken(changeToken);
+        if (userByChangeToken.isFailure()) {
+            return ServiceResult.failureWithFormattedError(MessageType.USER_NOT_FOUND, changeToken);
+        }
+
+        final ServiceResult<UserProfileDto> confirmMailAddressChange = confirmMailAddressChange(
+                userByChangeToken.orElseThrow());
+
+        return confirmMailAddressChange;
+    }
+
+    ServiceResult<UserChangeTokenDto> findUserByChangeToken(final String changeToken) {
+        final Optional<UserEntity> userEntity = userDao.findByChangeToken(changeToken);
+        return ServiceResult.of(userEntity.map(ue -> new UserChangeTokenDto(ue.getNickname(), ue.getChangeToken())));
+    }
+
+    ServiceResult<UserProfileDto> confirmMailAddressChange(final UserChangeTokenDto userChangeTokenDto) {
         final Optional<UserEntity> optionalUser = userDao.findByNickname(userChangeTokenDto.nickname());
         if (optionalUser.isEmpty()) {
             return ServiceResult.failureWithFormattedError(MessageType.USER_NOT_FOUND,

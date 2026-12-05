@@ -37,6 +37,8 @@ import de.betoffice.validation.ValidationMessage.MessageType;
  */
 public interface ServiceResult<T> {
 
+    <R> Optional<R> map(Function<T, R> mapper);
+
     Optional<T> result();
 
     <X extends Throwable> T orElseThrow(Supplier<? extends X> exceptionSupplier) throws X;
@@ -48,6 +50,10 @@ public interface ServiceResult<T> {
     boolean containsAnError();
 
     boolean isSuccessful();
+
+    default boolean isFailure() {
+        return !isSuccessful();
+    }
 
     static <T> ServiceResult<T> of(final Optional<T> result) {
         return of(result, ValidationMessages.empty());
@@ -88,7 +94,5 @@ public interface ServiceResult<T> {
     static <T> ServiceResult<T> failureWithFormattedError(final MessageType errorType, final Object messageParam) {
         return DefaultServiceResult.failureWithFormattedError(errorType, new Object[] { messageParam });
     }
-
-    <R> Optional<R> map(Function<T, R> mapper);
 
 }
