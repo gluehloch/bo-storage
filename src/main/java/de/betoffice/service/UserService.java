@@ -54,6 +54,14 @@ public interface UserService {
     List<UserProfileDto> findAllUsers();
 
     /**
+     * Sucht nach einem Teilnehmer.
+     * 
+     * @param  userId Die Teilnehmer ID
+     * @return        Ein Teilnehmer
+     */
+    UserProfileDto findUser(long userId);
+
+    /**
      * Find a user by nickname.
      *
      * @param  nickname user identified by nickname
@@ -94,27 +102,19 @@ public interface UserService {
     Optional<UserProfileDto> resubmitConfirmationMail(Nickname nickname);
 
     /**
+     * Bestätigt die Änderung der Mail Adresse.
+     *
+     * @param  changeToken Das Token mit der Nutzer seine Mail-Änderung quittieren kann.
+     * @return             Der geänderte Nutzer
+     */
+    ServiceResult<UserProfileDto> confirmMailAddressChange(String changeToken);
+
+    /**
      * Nimmt den Email-Änderungswunsch wieder zurück.
      * 
-     * @param  nickname Nutzerkürzel
+     * @param  nickanme Das Nutzerkürzel des Nutzers, der seine Mail-Änderung zurücknehmen möchte.
      * @return          Der nicht geänderte Nutzer
      */
     Optional<UserProfileDto> abortMailAddressChange(Nickname nickname);
-
-    /**
-     * Sucht nach einem Teilnehmer.
-     * 
-     * @param  userId Die Teilnehmer ID
-     * @return        Ein Teilnehmer
-     */
-    UserProfileDto findUser(long userId);
-
-    /**
-     * Bestätigt die Änderung der Mail Adresse.
-     *
-     * @param  userChangeTokenDto Das Token mit der Nutzer seine Mail-Änderung quittieren kann.
-     * @return                    Der geänderte Nutzer
-     */
-    ServiceResult<UserProfileDto> confirmMailAddressChange(String changeToken);
 
 }
