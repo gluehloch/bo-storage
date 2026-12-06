@@ -43,6 +43,7 @@ import de.betoffice.storage.community.entity.CommunityEntity;
 import de.betoffice.storage.community.entity.CommunityReference;
 import de.betoffice.storage.hibernate.AbstractCommonDao;
 import de.betoffice.storage.season.entity.SeasonReference;
+import de.betoffice.storage.user.entity.UserEntity;
 
 @Repository("communityDao")
 public class CommunityDaoHibernate extends AbstractCommonDao<CommunityEntity> implements CommunityDao {
@@ -63,7 +64,8 @@ public class CommunityDaoHibernate extends AbstractCommonDao<CommunityEntity> im
     @Override
     public List<CommunityEntity> find(String name) {
         return getEntityManager()
-                .createQuery("from CommunityEntity c left join fetch c.users where c.name = :name", CommunityEntity.class)
+                .createQuery("from CommunityEntity c left join fetch c.users where c.name = :name",
+                        CommunityEntity.class)
                 .setParameter("name", name)
                 .getResultList();
     }
@@ -137,6 +139,66 @@ public class CommunityDaoHibernate extends AbstractCommonDao<CommunityEntity> im
                 .setParameter("name", seasonReference.getName())
                 .setParameter("year", seasonReference.getYear())
                 .getResultList();
+    }
+
+    @Override
+    public Page<UserEntity> findPotentialCommunityMembers(CommunityReference communityRef, Pageable pageable) {
+        String sql = """
+                SELECT
+                    u
+                FROM
+                    UserEntity u
+                WHERE
+                    u.id NOT IN
+                    (
+                        SELECT
+                            m.id
+                        FROM
+                            CommunityEntity c
+                            JOIN c.users m
+                        WHERE
+                            c.reference.shortName = :communityShortName
+                    )
+                """;
+        String countAll = """
+                SELECT
+                    count(u)
+                FROM
+                    UserEntity u
+                WHERE
+                    u.id NOT IN
+                    (
+                        SELECT
+                            m.id
+                        FROM
+                            CommunityEntity c
+                            JOIN c.users m
+                        WHERE
+                            c.reference.shortName = :communityShortName
+                    )
+                """;
+        int total = getEntityManager()
+                .createQuery(countAll, Long.class)
+                .setParameter("communityShortName", communityRef.getShortName())
+                .getSingleResult()
+                .intValue();
+
+        String sqlsort = "ORDER BY u.nickname";
+        if (pageable.getSort().isSorted()) {
+            sqlsort = "ORDER BY " + pageable.getSort().stream()
+                    .map(s -> s.getProperty().equals("nickname") ? "u.nickname"
+                            : s.getProperty() + ' ' + s.getDirection().name())
+                    .collect(Collectors.joining(", "));
+        }
+
+        List<UserEntity> resultList = getEntityManager()
+                .createQuery(sql + " " + sqlsort, UserEntity.class)
+                .setParameter("communityShortName", communityRef.getShortName())
+                .setFirstResult((int) pageable.getOffset())
+                .setMaxResults(pageable.getPageSize())
+                .getResultList();
+
+        return new PageImpl<>(resultList, pageable, total);
     }
 
 }

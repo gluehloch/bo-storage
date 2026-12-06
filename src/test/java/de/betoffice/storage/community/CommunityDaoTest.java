@@ -37,6 +37,8 @@ import org.springframework.data.domain.Sort;
 import de.betoffice.dao.hibernate.AbstractDaoTestSupport;
 import de.betoffice.storage.community.entity.CommunityEntity;
 import de.betoffice.storage.community.entity.CommunityReference;
+import de.betoffice.storage.user.UserDao;
+import de.betoffice.storage.user.entity.UserEntity;
 
 /**
  * Test for class {@link CommunityDao}.
@@ -47,6 +49,9 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
 
     @Autowired
     private CommunityDao communityDao;
+
+    @Autowired
+    private UserDao userDao;
 
     @BeforeEach
     public void init() {
@@ -85,7 +90,35 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
         communityPage = communityDao.findAll(filter, pageRequest);
 
         assertThat(communityPage).isNotNull().hasSize(10);
+    }
 
+    @Test
+    void findPotentialCommunityMembers() {
+        CommunityReference communityRef = CommunityReference.of("TDKB 2021/2022");
+
+        int totalOfAllUsers = userDao.findAll().size();
+        CommunityEntity members = communityDao.findMembers(communityRef);
+        int totalOfMembers = members.getUsers().size();
+        int totalOfPotentialMembers = totalOfAllUsers - totalOfMembers;
+
+        Pageable pageable = PageRequest.of(0, 10, Sort.by(Sort.Order.asc("nickname")));
+        Page<UserEntity> potentialMembers = communityDao.findPotentialCommunityMembers(communityRef, pageable);
+        assertThat(potentialMembers.getTotalElements()).isEqualTo(totalOfPotentialMembers);
+
+        assertThat(potentialMembers).isNotNull();
+        assertThat(potentialMembers.getTotalElements()).isEqualTo(42);
+        assertThat(potentialMembers.getContent())
+                .extracting(user -> user.getNickname().value())
+                .containsExactly("Andi",
+                        "Automat",
+                        "BayJan",
+                        "Bernd_das_Brot",
+                        "binglers",
+                        "chris",
+                        "Chrisi",
+                        "Dennis",
+                        "Dieter",
+                        "Dotwin74");
     }
 
 }

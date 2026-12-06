@@ -222,10 +222,16 @@ public class DefaultCommunityService extends AbstractManagerService implements C
     public ServiceResult<CommunityDto> findPotentialCommunityMembers(
             final CommunityReference communityRef,
             final Nickname nickname) {
+        
+        // TOOD Besser wäre eine explizite Query, die nur die User zurückliefert, die nicht in der Community sind.
+        List<UserEntity> all = userDao.findAll();
+        CommunityEntity members = communityDao.findMembers(communityRef);
+        List<UserEntity> potentialMemebers = all.stream().filter(user -> !members.getUsers().contains(user)).toList();
+        
 
         return null;
     }
-
+    
     private Optional<CreateCommunityResolved> validateAndResolveCreateCommunity(
             final ValidationMessagesBuilder vmb,
             final CommunityCreateCommand communityCreateCommand) {
