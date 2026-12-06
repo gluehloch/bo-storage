@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Project betoffice-storage Copyright (c) 2000-2016 by Andre Winkler. All
+ * Project betoffice-storage Copyright (c) 2000-2026 by Andre Winkler. All
  * rights reserved.
  * ============================================================================
  * GNU GENERAL PUBLIC LICENSE TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND
@@ -40,6 +40,7 @@ import de.betoffice.storage.user.RoleType;
 import de.betoffice.storage.user.UserDao;
 import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDtoMapper;
 import de.betoffice.util.LoggerFactory;
 
 /**
@@ -47,7 +48,7 @@ import de.betoffice.util.LoggerFactory;
  *
  * @author by Andre Winkler
  */
-@Service("authService")
+@Service
 @Transactional(readOnly = true)
 public class DefaultAuthService implements AuthService {
 
@@ -89,7 +90,7 @@ public class DefaultAuthService implements AuthService {
             }
 
             var now = dateTimeProvider.currentDateTime();
-            securityToken = new SecurityToken(sessionId, presentUser, roleTypes, now);
+            securityToken = new SecurityToken(sessionId, UserProfileDtoMapper.map(presentUser), roleTypes, now);
 
             SessionEntity session = new SessionEntity();
             session.setBrowser(browserId);
