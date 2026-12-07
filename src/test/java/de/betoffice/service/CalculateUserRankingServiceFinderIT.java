@@ -23,8 +23,6 @@
 
 package de.betoffice.service;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.sql.SQLException;
@@ -45,14 +43,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import de.betoffice.database.data.DatabaseTestData.DataLoader;
 import de.betoffice.storage.community.entity.CommunityReference;
 import de.betoffice.storage.season.SeasonRange;
-import de.betoffice.storage.season.entity.Game;
-import de.betoffice.storage.season.entity.GameList;
-import de.betoffice.storage.season.entity.Group;
-import de.betoffice.storage.season.entity.Season;
-import de.betoffice.storage.tip.GameTipp;
+import de.betoffice.storage.season.entity.GameEntity;
+import de.betoffice.storage.season.entity.GameListEntity;
+import de.betoffice.storage.season.entity.GroupEntity;
+import de.betoffice.storage.season.entity.SeasonEntity;
+import de.betoffice.storage.tip.GameTippEntity;
 import de.betoffice.storage.user.UserResult;
 import de.betoffice.storage.user.entity.Nickname;
-import de.betoffice.storage.user.entity.User;
+import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.util.LoggerFactory;
 
 /**
@@ -70,6 +69,9 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
 
     @Autowired
     SeasonManagerService seasonManagerService;
+
+    @Autowired
+    UserService userService;
 
     @Autowired
     CommunityService communityService;
@@ -104,28 +106,28 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
 
     @Test
     void testFindTippsWm2006() {
-        Season wm2006 = seasonManagerService.findSeasonByName("WM Deutschland", "2006").orElseThrow();
-        List<GameList> rounds = seasonManagerService.findRounds(wm2006);
+        SeasonEntity wm2006 = seasonManagerService.findSeasonByName("WM Deutschland", "2006").orElseThrow();
+        List<GameListEntity> rounds = seasonManagerService.findRounds(wm2006);
 
-        GameList firstRound = seasonManagerService.findRound(wm2006, 0).orElseThrow();
+        GameListEntity firstRound = seasonManagerService.findRound(wm2006, 0).orElseThrow();
         assertThat(firstRound.size()).isEqualTo(2);
 
-        Game gameDeutschlandVsCostaRica = firstRound.get(0);
+        GameEntity gameDeutschlandVsCostaRica = firstRound.get(0);
         assertThat(gameDeutschlandVsCostaRica.isKo()).as("KO game").isFalse();
 
-        Game gamePolenVsEcuador = firstRound.get(1);
+        GameEntity gamePolenVsEcuador = firstRound.get(1);
         assertThat(gamePolenVsEcuador.isKo()).isFalse();
-        
-        GameList finale = seasonManagerService.findRoundGames(rounds.get(24).getId()).orElseThrow();
+
+        GameListEntity finale = seasonManagerService.findRoundGames(rounds.get(24).getId()).orElseThrow();
         assertThat(finale.size()).isEqualTo(1);
-        Game finalGame = finale.get(0);
+        GameEntity finalGame = finale.get(0);
         assertThat(finalGame.getHomeTeam().getName()).as("Heimmannschaft").isEqualTo("Italien");
         assertThat(finalGame.getGuestTeam().getName()).as("Gastmannschaft").isEqualTo("Frankreich");
         assertThat(finalGame.isKo()).isFalse(); // Damals konnte beoffice noch keine KO Spiele.
         assertThat(finalGame.getResult().getHomeGoals()).isEqualTo(5);
         assertThat(finalGame.getResult().getGuestGoals()).isEqualTo(3);
 
-        List<GameTipp> tipps = tippService.findTipps(finale.get(0));
+        List<GameTippEntity> tipps = tippService.findTipps(finale.get(0));
         assertThat(tipps).hasSize(8);
 
         String[] nicknames = new String[] { "Roenne", "Jogi", "Goddard",
@@ -135,48 +137,48 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
             assertThat(tipps.get(index).getUser().getNickname().value())
                     .isEqualTo(nicknames[index]);
         }
-        
+
         // --
 
-        User frosch = communityService.findUser(Nickname.of("Frosch")).orElseThrow();
-        User mrTipp = communityService.findUser(Nickname.of("mrTipp")).orElseThrow();
-        User peter = communityService.findUser(Nickname.of("Peter")).orElseThrow();
+        UserProfileDto frosch = userService.findUser(Nickname.of("Frosch")).orElseThrow();
+        UserProfileDto mrTipp = userService.findUser(Nickname.of("mrTipp")).orElseThrow();
+        UserProfileDto peter = userService.findUser(Nickname.of("Peter")).orElseThrow();
 
         CommunityReference communityReference = CommunityReference.of("TDKB 2006");
 
-        Set<User> users = communityService.findMembers(communityReference);
-        assertEquals(11, users.size());
-        assertEquals("Frosch", frosch.getNickname().value());
-        assertEquals("mrTipp", mrTipp.getNickname().value());
-        assertEquals("Peter", peter.getNickname().value());
+        Set<UserEntity> users = communityService.findMembers(communityReference);
+        assertThat(users).hasSize(11);
+        assertThat(frosch.getNickname()).isEqualTo("Frosch");
+        assertThat(mrTipp.getNickname()).isEqualTo("mrTipp");
+        assertThat(peter.getNickname()).isEqualTo("Peter");
 
         assertThat(rounds.get(24)).isEqualTo(finale);
-        List<GameTipp> finalRoundTipps = tippService.findTipps(finale, frosch);
+        List<GameTippEntity> finalRoundTipps = tippService.findTipps(finale, frosch.toNickname());
 
-        assertEquals(frosch, finalRoundTipps.get(0).getUser());
-        assertEquals(0, finalRoundTipps.get(0).getTipp().getHomeGoals());
-        assertEquals(2, finalRoundTipps.get(0).getTipp().getGuestGoals());
+        assertThat(finalRoundTipps.get(0).getUser().getNickname()).isEqualTo(frosch.toNickname());
+        assertThat(finalRoundTipps.get(0).getTipp().getHomeGoals()).isEqualTo(0);
+        assertThat(finalRoundTipps.get(0).getTipp().getGuestGoals()).isEqualTo(2);
 
-        List<GameTipp> froschTipps = tippService.findTipps(finale, frosch);
+        List<GameTippEntity> froschTipps = tippService.findTipps(finale, frosch.toNickname());
         // 7 Tipps von allen Teilnehmern. Nur einer ist nicht 'null'.
         // TODO: Nach der Umstellung auf JPA Annotationen wird nur noch
         // ein Datensatz geliefert: Der fuer Frosch.
-        assertEquals(1, froschTipps.size());
-        assertEquals(0, froschTipps.get(0).getTipp().getHomeGoals());
-        assertEquals(2, froschTipps.get(0).getTipp().getGuestGoals());
+        assertThat(froschTipps.size()).isEqualTo(1);
+        assertThat(froschTipps.get(0).getTipp().getHomeGoals()).isEqualTo(0);
+        assertThat(froschTipps.get(0).getTipp().getGuestGoals()).isEqualTo(2);
 
-        List<GameTipp> mrTippTipps = tippService.findTipps(finale, mrTipp);
-        assertEquals(0, mrTippTipps.get(0).getTipp().getHomeGoals());
-        assertEquals(1, mrTippTipps.get(0).getTipp().getGuestGoals());
+        List<GameTippEntity> mrTippTipps = tippService.findTipps(finale, mrTipp.toNickname());
+        assertThat(mrTippTipps.get(0).getTipp().getHomeGoals()).isEqualTo(0);
+        assertThat(mrTippTipps.get(0).getTipp().getGuestGoals()).isEqualTo(1);
 
-        List<GameTipp> peterTipps = tippService.findTipps(finale, peter);
-        assertEquals(1, peterTipps.get(0).getTipp().getHomeGoals());
-        assertEquals(2, peterTipps.get(0).getTipp().getGuestGoals());
-        
+        List<GameTippEntity> peterTipps = tippService.findTipps(finale, peter.toNickname());
+        assertThat(peterTipps.get(0).getTipp().getHomeGoals()).isEqualTo(1);
+        assertThat(peterTipps.get(0).getTipp().getGuestGoals()).isEqualTo(2);
+
         // --
 
-        User user = communityService.findUser(Nickname.of("Xtian")).orElseThrow();
-        assertThat(tippService.findTipps(finale, user)).hasSize(0);
+        UserProfileDto user = userService.findUser(Nickname.of("Xtian")).orElseThrow();
+        assertThat(tippService.findTipps(finale, user.toNickname())).hasSize(0);
     }
 
     @Test
@@ -205,23 +207,26 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
         // Bundesliga 2006 / 2007
         //
 
-        Season bundesliga = seasonManagerService.findSeasonByName("Fussball Bundesliga", "2006/2007").orElseThrow();
+        SeasonEntity bundesliga = seasonManagerService.findSeasonByName("Fussball Bundesliga", "2006/2007")
+                .orElseThrow();
 
         CommunityReference communityReferenceBundesliga2006 = CommunityReference.of("TDKB 2006/2007");
         communityService.find(communityReferenceBundesliga2006).orElseThrow();
 
-        Optional<GameList> round = seasonManagerService.findRound(bundesliga, 0);
-        Group bundesligaGroup = round.get().getGroup();
+        Optional<GameListEntity> round = seasonManagerService.findRound(bundesliga, 0);
+        GroupEntity bundesligaGroup = round.get().getGroup();
         assertThat(round.get().toList(bundesligaGroup)).hasSize(9);
 
-        List<UserResult> userResultsBundesliga2006 = communityCalculatorService.calculateRanking(communityReferenceBundesliga2006, round.get());
+        List<UserResult> userResultsBundesliga2006 = communityCalculatorService
+                .calculateRanking(communityReferenceBundesliga2006, round.get());
 
         validateUserResult(userResultsBundesliga2006, 0, "Peter", 50, 0, 5, 1);
         validateUserResult(userResultsBundesliga2006, 1, "Steffen", 46, 2, 2, 2);
         validateUserResult(userResultsBundesliga2006, 2, "Frosch", 43, 1, 3, 3);
         validateUserResult(userResultsBundesliga2006, 3, "Roenne", 43, 1, 3, 4);
 
-        List<UserResult> userResultsRange = communityCalculatorService.calculateRanking(communityReferenceBundesliga2006,
+        List<UserResult> userResultsRange = communityCalculatorService.calculateRanking(
+                communityReferenceBundesliga2006,
                 SeasonRange.of(0, 1));
 
         validateUserResult(userResultsRange, 0, "Peter", 119, 3, 8, 1);
@@ -235,12 +240,12 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
             final int points, final int win, final int totoWin, int tabPos) {
 
         log.debug("Name: "
-                + userResults.get(index).getUser().getNickname()
+                + userResults.get(index).getNickname().getNickname()
                 + ", PTS: "
                 + userResults.get(index).getPoints());
 
         SoftAssertions softly = new SoftAssertions();
-        softly.assertThat(userResults.get(index).getUser().getNickname().value()).as("Nickname").isEqualTo(nickname);
+        softly.assertThat(userResults.get(index).getNickname().value()).as("Nickname").isEqualTo(nickname);
         softly.assertThat(userResults.get(index).getUserWin()).as("13 points").isEqualTo(win);
         softly.assertThat(userResults.get(index).getUserTotoWin()).as("10 points").isEqualTo(totoWin);
         softly.assertThat(userResults.get(index).getPoints()).as("summary points").isEqualTo(points);
