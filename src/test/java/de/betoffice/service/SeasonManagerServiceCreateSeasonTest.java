@@ -63,7 +63,6 @@ import de.betoffice.storage.team.entity.TeamEntity;
 import de.betoffice.storage.tip.TippStatusType;
 import de.betoffice.storage.user.UserResult;
 import de.betoffice.storage.user.entity.Nickname;
-import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.validation.ServiceResult;
 import de.betoffice.validation.ValidationException;
@@ -249,8 +248,8 @@ class SeasonManagerServiceCreateSeasonTest extends AbstractServiceTest {
         communityService.addMember(communityReference, frosch);
         communityService.addMember(communityReference, peter);
 
-        Set<UserEntity> members = communityService.findMembers(communityReference);
-        assertThat(members).hasSize(2).extracting(UserEntity::getNickname).contains(frosch, peter);
+        Set<UserProfileDto> members = communityService.findMembers(communityReference);
+        assertThat(members).hasSize(2).extracting(UserProfileDto::getNickname).contains(frosch.getNickname(), peter.getNickname());
     }
 
     @Test

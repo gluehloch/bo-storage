@@ -51,6 +51,8 @@ import de.betoffice.storage.time.DateTimeProvider;
 import de.betoffice.storage.user.UserDao;
 import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
+import de.betoffice.storage.user.entity.UserProfileDtoMapper;
 import de.betoffice.validation.ServiceResult;
 import de.betoffice.validation.ValidationMessage.MessageType;
 import de.betoffice.validation.ValidationMessages.ValidationMessagesBuilder;
@@ -104,10 +106,10 @@ public class DefaultCommunityService extends AbstractManagerService implements C
     }
 
     @Override
-    public Set<UserEntity> findMembers(CommunityReference communityReference) {
+    public Set<UserProfileDto> findMembers(CommunityReference communityReference) {
         try {
             final CommunityEntity community = communityDao.findMembers(communityReference);
-            return community.getUsers();
+            return UserProfileDtoMapper.mapToSet(community.getUsers());
         } catch (NoResultException ex) {
             return Set.of();
         }
@@ -219,19 +221,15 @@ public class DefaultCommunityService extends AbstractManagerService implements C
     }
 
     @Override
-    public ServiceResult<CommunityDto> findPotentialCommunityMembers(
+    public Page<UserProfileDto> findPotentialCommunityMembers(
             final CommunityReference communityRef,
-            final Nickname nickname) {
-        
-        // TOOD Besser wäre eine explizite Query, die nur die User zurückliefert, die nicht in der Community sind.
-        List<UserEntity> all = userDao.findAll();
-        CommunityEntity members = communityDao.findMembers(communityRef);
-        List<UserEntity> potentialMemebers = all.stream().filter(user -> !members.getUsers().contains(user)).toList();
-        
+            final Pageable pageable) {
 
-        return null;
+        return communityDao
+                .findPotentialCommunityMembers(communityRef, pageable)
+                .map(UserProfileDtoMapper::map);
     }
-    
+
     private Optional<CreateCommunityResolved> validateAndResolveCreateCommunity(
             final ValidationMessagesBuilder vmb,
             final CommunityCreateCommand communityCreateCommand) {

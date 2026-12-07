@@ -36,7 +36,7 @@ import de.betoffice.storage.community.CommunityFilter;
 import de.betoffice.storage.community.entity.CommunityReference;
 import de.betoffice.storage.season.entity.SeasonReference;
 import de.betoffice.storage.user.entity.Nickname;
-import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.validation.ServiceResult;
 
 /**
@@ -82,7 +82,7 @@ public interface CommunityService {
      * @param  communityReference reference of a community
      * @return                    the users of a community.
      */
-    Set<UserEntity> findMembers(CommunityReference communityReference);
+    Set<UserProfileDto> findMembers(CommunityReference communityReference);
 
     /**
      * Find all communities.
@@ -134,7 +134,7 @@ public interface CommunityService {
      * @param  nickname
      * @return
      */
-    ServiceResult<CommunityDto> findPotentialCommunityMembers(CommunityReference communityRef, Nickname nickname);
+    Page<UserProfileDto> findPotentialCommunityMembers(CommunityReference communityRef, Pageable pageable);
 
     /**
      * Remove a community member.

@@ -41,14 +41,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import de.betoffice.database.data.DatabaseTestData.DataLoader;
 import de.betoffice.storage.community.CommunityDto;
-import de.betoffice.storage.community.entity.CommunityEntity;
 import de.betoffice.storage.community.entity.CommunityReference;
 import de.betoffice.storage.group.entity.GroupTypeEntity;
 import de.betoffice.storage.season.entity.GameListEntity;
 import de.betoffice.storage.season.entity.GroupEntity;
 import de.betoffice.storage.season.entity.SeasonEntity;
 import de.betoffice.storage.tip.GameTippEntity;
-import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 
 /**
  * Testet das Verhalten von {@link DefaultSeasonManagerService}.
@@ -106,10 +105,10 @@ class SeasonManagerServiceIT extends AbstractServiceTest {
         assertThat(community.getSeason().getName()).isEqualTo(bundesliga.getReference().getName());
         assertThat(community.getSeason().getYear()).isEqualTo(bundesliga.getReference().getYear());
 
-        Set<UserEntity> users = communityService.findMembers(communityReference);
+        Set<UserProfileDto> users = communityService.findMembers(communityReference);
 
         assertThat(users).hasSize(10);
-        assertThat(users).extracting("nickname.nickname", "name").contains(
+        assertThat(users).extracting("nickname", "name").contains(
                 tuple("BayJan", "Hasselmann"),
                 tuple("chris", "seidl"),
                 tuple("Frosch", "Winkler"),

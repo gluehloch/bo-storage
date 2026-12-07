@@ -146,7 +146,7 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
 
         CommunityReference communityReference = CommunityReference.of("TDKB 2006");
 
-        Set<UserEntity> users = communityService.findMembers(communityReference);
+        Set<UserProfileDto> users = communityService.findMembers(communityReference);
         assertThat(users).hasSize(11);
         assertThat(frosch.getNickname()).isEqualTo("Frosch");
         assertThat(mrTipp.getNickname()).isEqualTo("mrTipp");

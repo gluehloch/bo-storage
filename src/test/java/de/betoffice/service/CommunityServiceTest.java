@@ -177,7 +177,7 @@ class CommunityServiceTest {
         communityService.addMember(community.toCommunityReference(),
                 Nickname.of(serviceResult3.orElseThrow().getNickname()));
 
-        final Set<UserEntity> members = communityService.findMembers(community.toCommunityReference());
+        final Set<UserProfileDto> members = communityService.findMembers(community.toCommunityReference());
         assertThat(members).hasSize(2);
     }
 

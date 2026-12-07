@@ -25,6 +25,8 @@ package de.betoffice.storage.user.entity;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import de.betoffice.mail.NotificationType;
 import de.betoffice.storage.user.PartyDto;
@@ -57,6 +59,10 @@ public class UserProfileDtoMapper {
 
     public static List<UserProfileDto> map(List<UserEntity> users) {
         return users.stream().map(UserProfileDtoMapper::map).toList();
+    }
+
+    public static Set<UserProfileDto> mapToSet(Set<UserEntity> users) {
+        return users.stream().map(UserProfileDtoMapper::map).collect(Collectors.toSet());
     }
 
     public static UserEntity reverse(UserProfileDto partyJson, UserEntity user) {

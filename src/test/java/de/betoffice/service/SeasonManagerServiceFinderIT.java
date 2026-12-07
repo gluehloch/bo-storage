@@ -54,7 +54,7 @@ import de.betoffice.storage.season.entity.GroupEntity;
 import de.betoffice.storage.season.entity.SeasonEntity;
 import de.betoffice.storage.team.TeamResult;
 import de.betoffice.storage.team.entity.TeamEntity;
-import de.betoffice.storage.user.entity.UserEntity;
+import de.betoffice.storage.user.entity.UserProfileDto;
 
 /**
  * Test of the finder methods of {@link SeasonManagerService}.
@@ -169,12 +169,14 @@ class SeasonManagerServiceFinderIT extends AbstractServiceTest {
         //
         CommunityReference tdkb2006 = CommunityReference.of("TDKB 2006");
 
-        Set<UserEntity> members = communityService.findMembers(tdkb2006);
+        Set<UserProfileDto> members = communityService.findMembers(tdkb2006);
         assertThat(members).hasSize(11);
 
-        assertThat(members).extracting("nickname.nickname").contains("Andi", "Bernd_das_Brot", "chris",
-                "Frosch", "Goddard", "Hattwig", "Jogi", "mrTipp", "Peter",
-                "Roenne", "Steffen");
+        assertThat(members)
+                .extracting("nickname")
+                .contains("Andi", "Bernd_das_Brot", "chris",
+                        "Frosch", "Goddard", "Hattwig", "Jogi", "mrTipp", "Peter",
+                        "Roenne", "Steffen");
 
         // 
         // find group types
