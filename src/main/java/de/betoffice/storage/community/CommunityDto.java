@@ -28,7 +28,7 @@ import java.io.Serializable;
 import de.betoffice.storage.AbstractIdentifier;
 import de.betoffice.storage.community.entity.CommunityReference;
 import de.betoffice.storage.season.SeasonDto;
-import de.betoffice.storage.user.PartyDto;
+import de.betoffice.storage.user.entity.Nickname;
 
 public class CommunityDto extends AbstractIdentifier implements Serializable {
 
@@ -37,7 +37,7 @@ public class CommunityDto extends AbstractIdentifier implements Serializable {
     private String name;
     private String year;
     private String shortName;
-    private PartyDto communityManager;
+    private Nickname communityManager;
     private SeasonDto season;
 
     public String getName() {
@@ -64,11 +64,11 @@ public class CommunityDto extends AbstractIdentifier implements Serializable {
         this.shortName = shortName;
     }
 
-    public PartyDto getCommunityManager() {
+    public Nickname getCommunityManager() {
         return communityManager;
     }
 
-    public void setCommunityManager(PartyDto communityManager) {
+    public void setCommunityManager(Nickname communityManager) {
         this.communityManager = communityManager;
     }
 
