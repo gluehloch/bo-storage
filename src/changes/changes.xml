@@ -6,6 +6,11 @@
     </properties>
     <body>
         <!-- Under development -->
+        <release version="betoffice-storage-3.3.0" date="2026-??-??" description="Service layer refinement">
+            <action dev="andrewinkler" type="update" date="2026-06-14">
+                ValidationMessages update.
+            </action>
+        </release>
 
         <!-- RELEASED -->
         <release version="betoffice-storage-3.2.2" date="2026-06-14" description="Season management refinemment">
