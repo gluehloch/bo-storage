@@ -167,7 +167,7 @@ class SeasonManagerServiceFinderIT extends AbstractServiceTest {
         //
         // find all users
         //
-        CommunityReference tdkb2006 = CommunityReference.of("TDKB 2006");
+        CommunityReference tdkb2006 = CommunityReference.of("TDKB-2006");
 
         Set<UserProfileDto> members = communityService.findMembers(tdkb2006);
         assertThat(members).hasSize(11);

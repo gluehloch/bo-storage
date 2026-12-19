@@ -91,7 +91,7 @@ class CommunityServiceTest {
     @Test
     void defaultPlayerGroup() {
         SeasonReference seasonReference = SeasonReference.of("2006", "WM Deutschland");
-        assertThat(CommunityService.defaultPlayerGroup(seasonReference).getShortName()).isEqualTo("TDKB 2006");
+        assertThat(CommunityService.defaultPlayerGroup(seasonReference).getShortName()).isEqualTo("TDKB-2006");
     }
 
     @Test

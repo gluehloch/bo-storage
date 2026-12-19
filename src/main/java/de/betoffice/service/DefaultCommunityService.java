@@ -234,6 +234,23 @@ public class DefaultCommunityService extends AbstractManagerService implements C
             final ValidationMessagesBuilder vmb,
             final CommunityCreateCommand communityCreateCommand) {
 
+        final String communityShortName = communityCreateCommand.communityRef().getShortName();
+        if (communityShortName == null || communityShortName.isBlank()) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_IS_BLANK, communityShortName);
+        } else if (communityDao.find(communityCreateCommand.communityRef()).isPresent()) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_ALREADY_EXISTS, communityShortName);
+        } else if (communityShortName.length() < 3) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_TOO_SHORT, communityShortName);
+        } else if (communityShortName.length() > 20) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_TOO_LONG, communityShortName);
+        } else if (communityShortName.contains(" ")) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_CONTAINS_SPACES, communityShortName);
+        } else if (communityShortName.contains("&")) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_CONTAINS_AMPERSAND, communityShortName);
+        } else if (communityShortName.contains("/")) {
+            vmb.addFormattedMessage(MessageType.COMMUNITY_REFERENCE_CONTAINS_SLASH, communityShortName);
+        }
+
         final Optional<SeasonEntity> season = resolveSeason(vmb, communityCreateCommand.seasonRef());
         final Optional<UserEntity> communityManager = userResolver.resolveUser(vmb,
                 communityCreateCommand.managerNickname());

@@ -98,7 +98,7 @@ class SeasonManagerServiceIT extends AbstractServiceTest {
 
     @Test
     void findTipp() {
-        final CommunityReference communityReference = CommunityReference.of("TDKB 2006/2007");
+        final CommunityReference communityReference = CommunityReference.of("TDKB-2006-2007");
         SeasonEntity bundesliga = seasonManagerService.findSeasonByName("Fussball Bundesliga", "2006/2007").orElseThrow();
 
         CommunityDto community = communityService.find(communityReference).orElseThrow();

@@ -49,7 +49,8 @@ public interface CommunityService {
     public static final String DEFAULT_PLAYER_GROUP = "TDKB";
 
     static CommunityReference defaultPlayerGroup(SeasonReference seasonReference) {
-        return CommunityReference.of(String.format("%s %s", DEFAULT_PLAYER_GROUP, seasonReference.getYear()));
+        return CommunityReference
+                .of(String.format("%s-%s", DEFAULT_PLAYER_GROUP, seasonReference.getYear().replace("/", "-")));
     }
 
     /**

@@ -7,8 +7,8 @@
     <body>
         <!-- Under development -->
         <release version="betoffice-storage-3.3.0" date="2026-??-??" description="Service layer refinement">
-            <action dev="andrewinkler" type="update" date="2026-06-14">
-                ValidationMessages update.
+            <action dev="andrewinkler" type="update" date="2026-12-24">
+                Trennung von Entities und DTOs. Service Layer vereinfachen.
             </action>
         </release>
 

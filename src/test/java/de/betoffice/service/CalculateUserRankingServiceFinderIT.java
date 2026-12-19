@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * Project betoffice-storage Copyright (c) 2000-2022 by Andre Winkler. All
+ * Project betoffice-storage Copyright (c) 2000-2026 by Andre Winkler. All
  * rights reserved.
  * ============================================================================
  * GNU GENERAL PUBLIC LICENSE TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND
@@ -50,7 +50,6 @@ import de.betoffice.storage.season.entity.SeasonEntity;
 import de.betoffice.storage.tip.GameTippEntity;
 import de.betoffice.storage.user.UserResult;
 import de.betoffice.storage.user.entity.Nickname;
-import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.storage.user.entity.UserProfileDto;
 import de.betoffice.util.LoggerFactory;
 
@@ -144,7 +143,7 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
         UserProfileDto mrTipp = userService.findUser(Nickname.of("mrTipp")).orElseThrow();
         UserProfileDto peter = userService.findUser(Nickname.of("Peter")).orElseThrow();
 
-        CommunityReference communityReference = CommunityReference.of("TDKB 2006");
+        CommunityReference communityReference = CommunityReference.of("TDKB-2006");
 
         Set<UserProfileDto> users = communityService.findMembers(communityReference);
         assertThat(users).hasSize(11);
@@ -188,7 +187,7 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
         //
         seasonManagerService.findSeasonByName("WM Deutschland", "2006").orElseThrow();
 
-        CommunityReference communityReferenceWm2006 = CommunityReference.of("TDKB 2006");
+        CommunityReference communityReferenceWm2006 = CommunityReference.of("TDKB-2006");
 
         List<UserResult> userResultsWm2006 = communityCalculatorService.calculateRanking(communityReferenceWm2006);
         validateUserResult(userResultsWm2006, 0, "Frosch", 483, 11, 34, 1);
@@ -210,7 +209,7 @@ class CalculateUserRankingServiceFinderIT extends AbstractServiceTest {
         SeasonEntity bundesliga = seasonManagerService.findSeasonByName("Fussball Bundesliga", "2006/2007")
                 .orElseThrow();
 
-        CommunityReference communityReferenceBundesliga2006 = CommunityReference.of("TDKB 2006/2007");
+        CommunityReference communityReferenceBundesliga2006 = CommunityReference.of("TDKB-2006-2007");
         communityService.find(communityReferenceBundesliga2006).orElseThrow();
 
         Optional<GameListEntity> round = seasonManagerService.findRound(bundesliga, 0);
