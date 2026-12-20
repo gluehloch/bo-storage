@@ -83,7 +83,7 @@ class SeasonManagerServiceCreateSeasonTest extends AbstractServiceTest {
     private static final ZonedDateTime DATE_01_09_2010 = ZonedDateTime
             .of(LocalDateTime.of(LocalDate.of(2010, 9, 9), LocalTime.of(0, 0)), ZoneId.of("Europe/Berlin"));
 
-    private static final CommunityReference communityReference = CommunityReference.of("Bundesliga 2010/11");
+    private static final CommunityReference communityReference = CommunityReference.of("Bundesliga-2010-11");
 
     private static final SeasonReference seasonReference = SeasonReference.of("2010/2011", "Bundesliga");
 
@@ -249,7 +249,8 @@ class SeasonManagerServiceCreateSeasonTest extends AbstractServiceTest {
         communityService.addMember(communityReference, peter);
 
         Set<UserProfileDto> members = communityService.findMembers(communityReference);
-        assertThat(members).hasSize(2).extracting(UserProfileDto::getNickname).contains(frosch.getNickname(), peter.getNickname());
+        assertThat(members).hasSize(2).extracting(UserProfileDto::getNickname).contains(frosch.getNickname(),
+                peter.getNickname());
     }
 
     @Test
