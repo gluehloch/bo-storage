@@ -57,6 +57,7 @@ import de.betoffice.storage.team.TeamDao;
 import de.betoffice.storage.team.TeamResult;
 import de.betoffice.storage.team.entity.TeamEntity;
 import de.betoffice.storage.tip.GameTippEntity;
+import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
 import de.betoffice.util.BetofficeValidator;
 import de.betoffice.validation.ValidationException;
@@ -580,6 +581,11 @@ public class DefaultSeasonManagerService extends AbstractManagerService implemen
     @Override
     public List<GameTippEntity> findTipps(GameListEntity round, UserEntity user) {
         return gameTippDao.find(round, user.getNickname());
+    }
+
+    @Override
+    public List<GameTippEntity> findTipps(GameListEntity round, Nickname nickname) {
+        return gameTippDao.find(round, nickname);
     }
 
     @Override

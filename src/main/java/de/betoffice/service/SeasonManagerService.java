@@ -39,6 +39,7 @@ import de.betoffice.storage.season.entity.SeasonEntity;
 import de.betoffice.storage.team.TeamResult;
 import de.betoffice.storage.team.entity.TeamEntity;
 import de.betoffice.storage.tip.GameTippEntity;
+import de.betoffice.storage.user.entity.Nickname;
 import de.betoffice.storage.user.entity.UserEntity;
 
 /**
@@ -206,6 +207,15 @@ public interface SeasonManagerService {
      * @return       Die Spieltipps.
      */
     List<GameTippEntity> findTipps(GameListEntity round, UserEntity user);
+
+    /**
+     * Liefert alle Spieltipps zu einem Spieltag von einem Teilnehmer.
+     * 
+     * @param  round    Der Spieltag der für die Suche herangezogen werden soll.
+     * @param  nickname Die Spieltipps von diesem Teilnehmer suchen.
+     * @return          Die Spieltipps.
+     */
+    List<GameTippEntity> findTipps(GameListEntity round, Nickname nickname);
 
     /**
      * Liefert die Gruppen zu einer Meisterschaft.
@@ -471,7 +481,8 @@ public interface SeasonManagerService {
      * @param  guestTeam Die Gastmannschaft.
      * @return           Eine Spielpaarung.
      */
-    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam, TeamEntity guestTeam);
+    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam,
+            TeamEntity guestTeam);
 
     /**
      * Eine neue Spielpaarung der Meisterschaft hinzufügen. Das Spiel gilt als beendet.
@@ -486,7 +497,8 @@ public interface SeasonManagerService {
      * @param  result     Spielergebnis
      * @return            Eine Spielpaarung.
      */
-    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam, TeamEntity guestTeam, GameResult result);
+    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam,
+            TeamEntity guestTeam, GameResult result);
 
     /**
      * Eine neue Spielpaarung der Meisterschaft hinzufügen. Das Spiel gilt als beendet.
@@ -500,7 +512,8 @@ public interface SeasonManagerService {
      * @param  guestGoals Tore der Gastmannschaft.
      * @return            Eine Spielpaarung.
      */
-    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam, TeamEntity guestTeam, int homeGoals,
+    GameEntity addMatch(GameListEntity round, ZonedDateTime date, GroupEntity group, TeamEntity homeTeam,
+            TeamEntity guestTeam, int homeGoals,
             int guestGoals);
 
     /**
@@ -514,7 +527,8 @@ public interface SeasonManagerService {
      * @param  guestTeam Die Gastmannschaft.
      * @return           Eine Spielpaarung.
      */
-    GameEntity addMatch(SeasonEntity season, int round, ZonedDateTime date, GroupTypeEntity groupType, TeamEntity homeTeam, TeamEntity guestTeam);
+    GameEntity addMatch(SeasonEntity season, int round, ZonedDateTime date, GroupTypeEntity groupType,
+            TeamEntity homeTeam, TeamEntity guestTeam);
 
     /**
      * Eine neue Spielpaarung der Meisterschaft hinzufügen.
@@ -529,7 +543,8 @@ public interface SeasonManagerService {
      * @param  guestGoals Die Tore der Gastmannschaft.
      * @return            Eine Spielpaarung.
      */
-    GameEntity addMatch(SeasonEntity season, int round, ZonedDateTime date, GroupTypeEntity groupType, TeamEntity homeTeam, TeamEntity guestTeam,
+    GameEntity addMatch(SeasonEntity season, int round, ZonedDateTime date, GroupTypeEntity groupType,
+            TeamEntity homeTeam, TeamEntity guestTeam,
             int homeGoals, int guestGoals);
 
     /**
