@@ -6,7 +6,7 @@
     <parent>
         <groupId>de.winkler.betoffice</groupId>
         <artifactId>betoffice-maven-parent</artifactId>
-        <version>1.16.1-SNAPSHOT</version>
+        <version>1.16.1</version>
     </parent>
     <groupId>de.betoffice</groupId>
     <artifactId>betoffice-storage</artifactId>
@@ -19,6 +19,10 @@
     </description>
     <inceptionYear>2000</inceptionYear>
     <properties></properties>
+    <scm>
+        <connection>scm:git:https://github.com/gluehloch/bo-storage</connection>
+        <developerConnection>scm:git:git@github.com:gluehloch/bo-storage.git</developerConnection>
+    </scm>
     <build>
         <plugins>
             <plugin>
@@ -127,7 +131,7 @@
         <dependency>
             <groupId>de.betoffice</groupId>
             <artifactId>betoffice-testutils</artifactId>
-            <version>1.4.3-SNAPSHOT</version>
+            <version>1.4.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
