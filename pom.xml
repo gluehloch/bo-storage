@@ -6,19 +6,23 @@
     <parent>
         <groupId>de.winkler.betoffice</groupId>
         <artifactId>betoffice-maven-parent</artifactId>
-        <version>1.16.0</version>
+        <version>1.16.1</version>
     </parent>
     <groupId>de.betoffice</groupId>
     <artifactId>betoffice-storage</artifactId>
     <name>betoffice storage</name>
     <packaging>jar</packaging>
-    <version>3.2.2</version>
+    <version>3.3.0-SNAPSHOT</version>
     <description>
         Betoffice storage implementation. Cares for persistence and point
         calculation for teams and users.
     </description>
     <inceptionYear>2000</inceptionYear>
     <properties></properties>
+    <scm>
+        <connection>scm:git:https://github.com/gluehloch/bo-storage</connection>
+        <developerConnection>scm:git:git@github.com:gluehloch/bo-storage.git</developerConnection>
+    </scm>
     <build>
         <plugins>
             <plugin>
@@ -73,6 +77,43 @@
             <version>2.0.1</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.icegreen</groupId>
+            <artifactId>greenmail</artifactId>
+            <version>2.1.13</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.icegreen</groupId>
+            <artifactId>greenmail-junit5</artifactId>
+            <version>2.1.13</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.icegreen</groupId>
+            <artifactId>greenmail-spring</artifactId>
+            <version>2.1.13</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Jackson Java to JSON coder/encoder -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+        <!-- Source:
+        https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>compile</scope>
+        </dependency>
+
         <!-- Some problems with an old version -->
         <!--
 <dependency>
@@ -90,7 +131,7 @@
         <dependency>
             <groupId>de.betoffice</groupId>
             <artifactId>betoffice-testutils</artifactId>
-            <version>1.4.2-SNAPSHOT</version>
+            <version>1.4.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

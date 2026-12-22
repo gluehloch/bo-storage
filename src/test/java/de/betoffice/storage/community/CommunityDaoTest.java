@@ -35,8 +35,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
 import de.betoffice.dao.hibernate.AbstractDaoTestSupport;
-import de.betoffice.storage.community.entity.Community;
+import de.betoffice.storage.community.entity.CommunityEntity;
 import de.betoffice.storage.community.entity.CommunityReference;
+import de.betoffice.storage.user.UserDao;
+import de.betoffice.storage.user.entity.UserEntity;
 
 /**
  * Test for class {@link CommunityDao}.
@@ -48,6 +50,9 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
     @Autowired
     private CommunityDao communityDao;
 
+    @Autowired
+    private UserDao userDao;
+
     @BeforeEach
     public void init() {
         prepareDatabase(CommunityDaoTest.class);
@@ -57,7 +62,7 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
     void findCommunityByShortName() {
         assertThat(communityDao).isNotNull();
 
-        Community community = communityDao.find(CommunityReference.of("TDKB 2021/2022")).orElseThrow();
+        CommunityEntity community = communityDao.find(CommunityReference.of("TDKB 2021/2022")).orElseThrow();
         assertThat(community).isNotNull();
         assertThat(community.getName()).isEqualTo("Bundesliga");
         assertThat(community.getYear()).isEqualTo("2021/2022");
@@ -65,7 +70,7 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
 
     @Test
     void findCommunityUsers() {
-        Community community = communityDao.find(CommunityReference.of("TDKB 2021/2022")).orElseThrow();
+        CommunityEntity community = communityDao.find(CommunityReference.of("TDKB 2021/2022")).orElseThrow();
         assertThat(community.getUsers()).hasSize(6);
         assertThat(community.getUsers())
                 .extracting(user -> user.getNickname().value())
@@ -76,7 +81,7 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
     void findCommunities() {
         CommunityFilter filter = new CommunityFilter();
         filter.setName("Bundesliga");
-        Page<Community> communityPage;
+        Page<CommunityEntity> communityPage;
 
         communityPage = communityDao.findAll(filter, Pageable.unpaged());
         assertThat(communityPage).isNotNull().hasSize(23);
@@ -85,7 +90,35 @@ class CommunityDaoTest extends AbstractDaoTestSupport {
         communityPage = communityDao.findAll(filter, pageRequest);
 
         assertThat(communityPage).isNotNull().hasSize(10);
+    }
 
+    @Test
+    void findPotentialCommunityMembers() {
+        CommunityReference communityRef = CommunityReference.of("TDKB 2021/2022");
+
+        int totalOfAllUsers = userDao.findAll().size();
+        CommunityEntity members = communityDao.findMembers(communityRef);
+        int totalOfMembers = members.getUsers().size();
+        int totalOfPotentialMembers = totalOfAllUsers - totalOfMembers;
+
+        Pageable pageable = PageRequest.of(0, 10, Sort.by(Sort.Order.asc("nickname")));
+        Page<UserEntity> potentialMembers = communityDao.findPotentialCommunityMembers(communityRef, pageable);
+        assertThat(potentialMembers.getTotalElements()).isEqualTo(totalOfPotentialMembers);
+
+        assertThat(potentialMembers).isNotNull();
+        assertThat(potentialMembers.getTotalElements()).isEqualTo(42);
+        assertThat(potentialMembers.getContent())
+                .extracting(user -> user.getNickname().value())
+                .containsExactly("Andi",
+                        "Automat",
+                        "BayJan",
+                        "Bernd_das_Brot",
+                        "binglers",
+                        "chris",
+                        "Chrisi",
+                        "Dennis",
+                        "Dieter",
+                        "Dotwin74");
     }
 
 }

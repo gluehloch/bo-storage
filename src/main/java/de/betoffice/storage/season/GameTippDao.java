@@ -28,69 +28,62 @@ import java.util.List;
 import java.util.Optional;
 
 import de.betoffice.storage.community.CommonDao;
-import de.betoffice.storage.season.entity.Game;
-import de.betoffice.storage.season.entity.GameList;
-import de.betoffice.storage.tip.GameTipp;
-import de.betoffice.storage.user.entity.User;
+import de.betoffice.storage.season.entity.GameEntity;
+import de.betoffice.storage.season.entity.GameListEntity;
+import de.betoffice.storage.tip.GameTippEntity;
+import de.betoffice.storage.user.entity.Nickname;
+import de.betoffice.storage.user.entity.UserEntity;
 
 /**
- * Persistiert die {@link GameTipp} Objekte.
+ * Persistiert die {@link GameTippEntity} Objekte.
  *
  * @author by Andre Winkler
  */
-public interface GameTippDao extends CommonDao<GameTipp> {
+public interface GameTippDao extends CommonDao<GameTippEntity> {
 
     /**
      * Liefert alle Spiel-Tipps zu einem Spiel.
      *
-     * @param match
-     *            Die Spiel-Tipps zu dieser Spielpaarung.
-     * @return Die Spiel-Tipps.
+     * @param  match Die Spiel-Tipps zu dieser Spielpaarung.
+     * @return       Die Spiel-Tipps.
      */
-    List<GameTipp> find(Game match);
+    List<GameTippEntity> find(GameEntity match);
 
     /**
      * Liefert einen Spieltipp zu einem Spiel und Teilnehmer.
      * 
-     * @param game
-     *            Das Spiel
-     * @param user
-     *            Der Teilnehmer
-     * @return Der Spieltipp
+     * @param  game Das Spiel
+     * @param  user Der Teilnehmer
+     * @return      Der Spieltipp
      */
-    Optional<GameTipp> find(Game game, User user);
+    Optional<GameTippEntity> find(GameEntity game, UserEntity user);
 
     /**
      * Liefert alle Spieltipps zu einem Spieltag zu einem Teilnehmer.
      *
-     * @param round
-     *            Der Spieltag.
-     * @param user
-     *            Der Teilnehmer.
-     * @return Eine Liste der Tipps zu dem gesuchten Spieltag und Teilnehmer.
+     * @param  round Der Spieltag.
+     * @param  user  Der Teilnehmer.
+     * @return       Eine Liste der Tipps zu dem gesuchten Spieltag und Teilnehmer.
      */
-    default List<GameTipp> find(GameList round, User user) {
-        return find(round.getId(), user.getId());
+    default List<GameTippEntity> find(GameListEntity round, Nickname nickname) {
+        return find(round.getId(), nickname);
     }
 
     /**
      * Liefert alle Spieltipps zu einem Spieltag zu einem Teilnehmer.
      *
-     * @param roundId
-     *            Der Spieltag.
-     * @param userId
-     *            Der Teilnehmer.
-     * @return Eine Liste der Tipps zu dem gesuchten Spieltag und Teilnehmer.
+     * @param  roundId Der Spieltag.
+     * @param  userId  Der Teilnehmer.
+     * @return         Eine Liste der Tipps zu dem gesuchten Spieltag und Teilnehmer.
      */
-    List<GameTipp> find(long roundId, long userId);
+    List<GameTippEntity> find(long roundId, Nickname nickname);
 
     /**
      * Liefert alle Spieltipos zu einem Spieltag.
      * 
-     * @param roundId
-     *            Der Spieltag.
-     * @return Eine List der Tipps zu dem gesuchten Spieltag.
+     * @param  roundId Der Spieltag.
+     * @return         Eine List der Tipps zu dem gesuchten Spieltag.
      */
-    List<GameTipp> find(long roundId);
+    List<GameTippEntity> find(long roundId);
 
 }
