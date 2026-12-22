@@ -187,7 +187,7 @@ public class DefaultUserService extends AbstractManagerService implements UserSe
         final UserEntity user = optionalUser.get();
         if (Objects.equals(userChangeTokenDto.changeToken(), user.getChangeToken())) {
             final var changeDateTime = user.getChangeDateTime();
-            final ZonedDateTime changeDateTimePlusTenMinutes = changeDateTime.plusMinutes(10);
+            final ZonedDateTime changeDateTimePlusTenMinutes = changeDateTime.plusMinutes(20);
             // --- mailChange --- +10m --- now
             final var now = dateTimeProvider.currentDateTime();
             if (changeDateTime.isAfter(now)) {
