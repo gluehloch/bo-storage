@@ -68,7 +68,7 @@ public class GoalDaoHibernate extends AbstractCommonDao<GoalEntity> implements G
 
     @Override
     public List<GoalEntity> find(GameEntity match) {
-    	return find(match.getId());
+        return find(match.getId());
     }
 
     @Override
@@ -83,7 +83,8 @@ public class GoalDaoHibernate extends AbstractCommonDao<GoalEntity> implements G
 
     @Override
     public void deleteAll(GameEntity game) {
-        getEntityManager().createNativeQuery("DELETE bo_goal g WHERE g.bo_game_ref = :gameId").setParameter("gameId", game.getId());
+        getEntityManager().createNativeQuery("DELETE bo_goal g WHERE g.bo_game_ref = :gameId")
+                .setParameter("gameId", game.getId()).executeUpdate();
     }
 
 }
