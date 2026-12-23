@@ -37,7 +37,7 @@ import de.betoffice.storage.AbstractIdentifier;
  *
  * @author Andre Winkler
  */
-@JsonInclude(Include.NON_NULL)
+@JsonInclude(content = Include.NON_NULL, value = Include.NON_EMPTY)
 public class SeasonDto extends AbstractIdentifier implements Serializable {
 
     private static final long serialVersionUID = 1243022582656671229L;
