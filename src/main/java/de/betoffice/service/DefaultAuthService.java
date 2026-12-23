@@ -48,7 +48,7 @@ import de.betoffice.util.LoggerFactory;
  *
  * @author by Andre Winkler
  */
-@Service
+@Service("authService")
 @Transactional(readOnly = true)
 public class DefaultAuthService implements AuthService {
 
