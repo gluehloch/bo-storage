@@ -83,7 +83,7 @@ public class GoalDaoHibernate extends AbstractCommonDao<GoalEntity> implements G
 
     @Override
     public void deleteAll(GameEntity game) {
-        getEntityManager().createNativeQuery("DELETE bo_goal g WHERE g.bo_game_ref = :gameId")
+        getEntityManager().createNativeQuery("DELETE g FROM bo_goal g WHERE g.bo_game_ref = :gameId")
                 .setParameter("gameId", game.getId()).executeUpdate();
     }
 
