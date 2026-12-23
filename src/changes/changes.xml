@@ -6,6 +6,11 @@
     </properties>
     <body>
         <!-- Under development -->
+        <release version="betoffice-storage-3.3.2" date="2026-12-??" description="Bugfix">
+            <action dev="andrewinkler" type="fix" date="2026-12-23">
+                CommunityDaoHibernate#findAll: Missing sort direction for property 'shortName'.
+            </action>
+        </release>
 
         <!-- RELEASED -->
         <release version="betoffice-storage-3.3.1" date="2026-12-23" description="Bugfix">

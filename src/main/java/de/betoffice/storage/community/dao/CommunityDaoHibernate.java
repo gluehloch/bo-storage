@@ -78,8 +78,10 @@ public class CommunityDaoHibernate extends AbstractCommonDao<CommunityEntity> im
         if (pageable.getSort().isSorted()) {
             sqlsort = Optional
                     .of("ORDER BY " + pageable.getSort().stream()
-                            .map(s -> s.getProperty().equals("shortName") ? "reference.shortName"
-                                    : s.getProperty() + ' ' + s.getDirection().name())
+                            .map(s -> (s.getProperty().equals("shortName")
+                                    ? "reference.shortName"
+                                    : s.getProperty())
+                                    + ' ' + s.getDirection().name())
                             .collect(Collectors.joining(", ")));
         }
 
